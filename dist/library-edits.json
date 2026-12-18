@@ -1,5 +1,9 @@
 [
   {
+    "id": "beyond-vibe-coding",
+    "status": "want-to-read"
+  },
+  {
     "id": "the-nvidia-way",
     "status": "reading"
   },
@@ -33,6 +37,7 @@
   },
   {
     "id": "kindle-b0gwrwg64j",
+    "status": "want-to-read",
     "format": "both",
     "notes": "I'm looking forward to reading this next!"
   },
