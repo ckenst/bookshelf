@@ -1,5 +1,17 @@
 [
   {
+    "id": "the-nvidia-way",
+    "status": "reading"
+  },
+  {
+    "id": "protocols",
+    "status": "paused"
+  },
+  {
+    "id": "engineering-management",
+    "status": "paused"
+  },
+  {
     "id": "vibe-coding",
     "status": "finished",
     "notes": "My first vibe coding book. I knew it was possibly outdated when I started reading it but it has a lot of practical insights. "
