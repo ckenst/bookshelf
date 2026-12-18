@@ -276,7 +276,7 @@
     "format": "audible",
     "notes": "",
     "cover": "assets/capitalism-in-america-cover.jpg",
-    "coverSource": "https://m.media-amazon.com/images/I/51D3yTnCsAL._SL320_.jpg",
+    "coverSource": "https://images3.penguinrandomhouse.com/cover/9780735222465",
     "source": "https://www.audible.com/pd/Capitalism-in-America-Audiobook/0525635653",
     "addedAt": "2023-07-30",
     "audibleObservation": {

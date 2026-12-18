@@ -1,5 +1,9 @@
 # Artwork provenance
 
+## Capitalism in America cover correction
+
+On December 18, 2026, the saved Audible promotional banner was replaced with the real front cover from [Penguin Random House's paperback reference edition](https://www.penguinrandomhouse.com/books/549448/capitalism-in-america-by-alan-greenspan-and-adrian-wooldridge/), ISBN 9780735222465. The exact image URL is recorded in `cover-sources.json` and the book record. This print reference cover may differ from the user's audiobook edition.
+
 ## December 2026 purchases
 
 Fight Club and Beyond Vibe Coding use real published front covers downloaded on December 18, 2026. The exact image URLs are recorded in `cover-sources.json` and each book record. Shelf spines crop these covers; they are not physical spine scans.
