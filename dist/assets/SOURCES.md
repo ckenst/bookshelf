@@ -1,5 +1,14 @@
 # Artwork provenance
 
+## December 2026 purchases
+
+Fight Club and Beyond Vibe Coding use real published front covers downloaded on December 18, 2026. The exact image URLs are recorded in `cover-sources.json` and each book record. Shelf spines crop these covers; they are not physical spine scans.
+
+- Fight Club uses [Norton's paperback reference edition](https://wwnorton.co.uk/books/9780393355949-fight-club-f64509dc-f8b1-44cc-a73f-e03a87e96026), ISBN 9780393355949, with 224 reference pages.
+- Beyond Vibe Coding uses [Bookshop's O'Reilly print reference edition](https://bookshop.org/p/books/beyond-vibe-coding-from-coder-to-ai-era-developer-addy-osmani/c908e744d80a6b20), ISBN 9798341634756, with 252 reference pages.
+
+These covers and page counts describe reference editions, which may differ from the user's copies. Page counts supply visual size estimates only. Fight Club's Kindle and audiobook purchase date is December 17, 2026. Beyond Vibe Coding's December 12, 2026 added date records the audiobook purchase; the existing physical copy's purchase date is unknown. Neither purchase establishes reading progress, a start date, or a completion date.
+
 The book covers were downloaded from the official publisher on November 5, 2026. The website serves them locally without contacting the publisher.
 
 - `vibe-coding-cover.jpg`: https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781966280026/vibe-coding-9781966280026_hr.jpg
