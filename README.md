@@ -32,6 +32,8 @@ Real front covers are cropped without distortion for the narrow spines. Hovering
 
 Spine width is a visual estimate: `round(25 + pages * 0.035)` CSS pixels, limited to 38–64 pixels, with at least 46 pixels for long titles. Height is estimated from the square root of the reference page count plus a stable variation by book, limited to 224–304 pixels. Unknown page counts use a 320-page baseline. The sizes add visual variety; they are not physical measurements of Kindle or Audible editions.
 
-Year buttons slide the selected purchase-year group to the center and highlight it. Every book stays on the shelf; All books restores equal emphasis. The shelf also supports mouse dragging and native horizontal touch scrolling.
+Search above the shelf to find titles or authors on both the published site and local preview. Matches stay grouped by added year, and clearing the search restores the full collection. The local reading journal uses the same search alongside its reading status filter.
+
+Year buttons slide the selected purchase-year group to the center and highlight it. Every matching book stays on the shelf; All books restores equal emphasis. The shelf also supports mouse dragging and native horizontal touch scrolling.
 
 User corrections on November 6, 2026 set previously unknown statuses to Unread and Engineering Management and Protocols to Reading. A one-time per-record status revision applies these corrections to old browser saves while preserving notes and subsequent status edits.

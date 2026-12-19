@@ -6,7 +6,7 @@
   <meta name="description" content="A personal visual bookshelf.">
   <meta name="referrer" content="no-referrer">
   <title>My bookshelf</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232d4539'/%3E%3Ctext x='9' y='29' font-size='28' fill='%23f6f1e7'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css?v=20261107-status">
   <script src="model.js" defer></script>
   <script src="app.js" defer></script>
@@ -16,11 +16,13 @@
   <main>
     
     <section class="collection" aria-labelledby="shelf-heading">
-      <div class="section-head"><h2 id="shelf-heading">The collection</h2><span id="book-count">Books</span></div>
+      <div class="section-head"><h2 id="shelf-heading">The collection</h2><span id="book-count" role="status" aria-live="polite">Books</span></div>
+      <label class="collection-search" for="search">Search books<input id="search" type="search" placeholder="Find a title or author" aria-controls="spines" autocomplete="off"></label>
+      <p id="shelf-empty" class="shelf-empty" hidden>No books found. Try another title or author.</p>
       <div class="shelf-room"><div id="spines" class="shelf-stack" aria-label="Books on your shelves"></div><div id="spine-tooltip" class="spine-tooltip" hidden></div></div>
       <nav id="year-nav" class="year-nav" aria-label="Browse by added year"></nav><p class="shelf-help">Drag the shelf, scroll, or use the year buttons. Hover over a book for its title; select it to see its cover.</p>
     </section>
-    <details id="journal-disclosure" class="journal-disclosure"><summary>Reading journal &amp; library details</summary><section class="reading" aria-labelledby="reading-heading"><div class="reading-top"><h2 id="reading-heading">The reading journal</h2><button id="export" class="text-button">Export library <span aria-hidden="true">↗</span></button></div><div class="tools"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a title or author…" aria-label="Search books"></label><label class="filter-label">Show<select id="filter" aria-label="Filter by reading status"><option value="all">All books</option><option value="reading">Currently reading</option><option value="finished">Finished</option><option value="paused">Paused</option><option value="want-to-read">Want to read</option><option value="unread">Unread</option><option value="unfinished">Not finished</option></select></label></div><div id="journal" class="journal"></div></section></details>
+    <details id="journal-disclosure" class="journal-disclosure"><summary>Reading journal &amp; library details</summary><section class="reading" aria-labelledby="reading-heading"><div class="reading-top"><h2 id="reading-heading">The reading journal</h2><button id="export" class="text-button">Export library <span aria-hidden="true">↗</span></button></div><div class="tools"><label class="filter-label">Show<select id="filter" aria-label="Filter by reading status"><option value="all">All books</option><option value="reading">Currently reading</option><option value="finished">Finished</option><option value="paused">Paused</option><option value="want-to-read">Want to read</option><option value="unread">Unread</option><option value="unfinished">Not finished</option></select></label></div><div id="journal" class="journal"></div></section></details>
     
   </main>
   <footer><span id="footer-note">A visual record of books.</span></footer>

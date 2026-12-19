@@ -121,8 +121,10 @@
   }
   function render() {
     const allDisplayBooks = shelfBooks(books);
-    const displayBooks = allDisplayBooks;
-    $('book-count').textContent = `${allDisplayBooks.length} books`;
+    const query = $('search').value;
+    const displayBooks = filterBooks(allDisplayBooks, query);
+    $('book-count').textContent = query.trim() ? `${displayBooks.length} of ${allDisplayBooks.length} books` : `${allDisplayBooks.length} books`;
+    $('shelf-empty').hidden = displayBooks.length > 0;
     $('shelf-heading').textContent = activeYear === 'all' ? 'The collection' : activeYear === 'unknown' ? 'Added date unknown' : 'Added in ' + activeYear;
     hideTooltip(); $('spines').replaceChildren(); $('year-nav').replaceChildren();
     for (const decadeGroup of groupBooksByDecade(displayBooks)) {
@@ -142,9 +144,9 @@
       shelf.append(shelfLabel, scroller, element('div', 'wood-shelf'));
       $('spines').append(shelf);
     }
-    const years = [...new Set(allDisplayBooks.filter(b => b.addedAt).map(b => b.addedAt.slice(0, 4)))].sort();
+    const years = [...new Set(displayBooks.filter(b => b.addedAt).map(b => b.addedAt.slice(0, 4)))].sort();
     const options = [['all', 'All books'], ...years.map(y => [y,y])];
-    if (allDisplayBooks.some(b => !b.addedAt)) options.push(['unknown','Date unknown']);
+    if (displayBooks.some(b => !b.addedAt)) options.push(['unknown','Date unknown']);
     for (const [value, label] of options) {
       const nav = element('button', 'year-link', label);
       nav.dataset.year = value;
@@ -190,12 +192,17 @@
     const bounds = target ? target.getBoundingClientRect() : {left:first.left, width:last.right-first.left};
     scroller.scrollTo({left:yearScrollTarget({scrollLeft:scroller.scrollLeft,viewportLeft:viewport.left,viewportWidth:viewport.width,groupLeft:bounds.left,groupWidth:bounds.width,maxScroll:scroller.scrollWidth-scroller.clientWidth}),behavior:instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   }
+  let endShelfDrag;
+  window.addEventListener('pointerup', () => endShelfDrag?.());
+  window.addEventListener('pointercancel', () => endShelfDrag?.());
   function setupShelfScrolling() {
+    endShelfDrag?.(); endShelfDrag = undefined;
     for (const scroller of document.querySelectorAll('.shelf-content')) {
       let drag = null, suppressClick = false;
       scroller.addEventListener('scroll', () => { if (!tooltip.hidden && tooltipTarget?.isConnected) positionTooltip(tooltipTarget); }, { passive: true });
       scroller.addEventListener('pointerdown', event => {
         if (event.button !== 0 || event.pointerType === 'touch') return;
+        endShelfDrag?.(); endShelfDrag = endDrag;
         drag = {x:event.clientX, scroll:scroller.scrollLeft, moved:false}; suppressClick = false;
       });
       scroller.addEventListener('pointermove', event => {
@@ -205,13 +212,13 @@
         if (drag.moved) { event.preventDefault(); scroller.scrollLeft = drag.scroll - delta; }
       });
       const endDrag = () => { drag = null; scroller.classList.remove('dragging'); };
-      window.addEventListener('pointerup', endDrag); window.addEventListener('pointercancel', endDrag);
       scroller.addEventListener('click', event => { if (suppressClick) { event.preventDefault(); event.stopPropagation(); suppressClick = false; } }, true);
     }
   }
   window.addEventListener('resize', () => selectYear(activeYear, true));
   $('close-dialog').addEventListener('click', () => $('book-dialog').close());
   $('book-dialog').addEventListener('click', e => { if (e.target === $('book-dialog')) { const r = e.target.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close(); } });
+  $('search').addEventListener('input', () => { activeYear = 'all'; render(); });
   if (localMode) {
   $('book-form').addEventListener('submit', async e => {
     e.preventDefault(); const next = updateBook(books, activeId, { status: $('edit-status').value, format: $('edit-format').value, notes: $('edit-notes').value, source: $('edit-source').value });
@@ -226,7 +233,7 @@
       notify(browserSaved ? 'Saved in this browser, but the tracked edits file could not be updated.' : 'Save failed. Keep this window open and export your library.');
     } finally { $('save-book').disabled = false; }
   });
-  $('search').addEventListener('input', render); $('filter').addEventListener('change', render);
+  $('filter').addEventListener('change', render);
   $('export').addEventListener('click', () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(books, null, 2)], { type: 'application/json' }));
     const link = element('a'); link.href = url; link.download = 'my-bookshelf.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); notify('Library exported.');
