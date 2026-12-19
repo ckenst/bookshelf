@@ -89,7 +89,8 @@ test('library API validates and atomically persists tracked public edits', async
     assert.equal(saved.status, 200);
     assert.deepEqual(await saved.json(), { saved:true });
     assert.deepEqual(JSON.parse(fs.readFileSync(libraryPath, 'utf8')), expectedEdits);
-    assert.equal(fs.statSync(libraryPath).mode & 0o777, 0o644);
+    // Windows reports writable files as 0666; POSIX honors the requested 0644 mode.
+    assert.equal(fs.statSync(libraryPath).mode & 0o777, process.platform === 'win32' ? 0o666 : 0o644);
     const loaded = await fetch(`${base}/api/library`);
     const loadedBooks = (await loaded.json()).books;
     assert.equal(loadedBooks.length, seedBooks.length);

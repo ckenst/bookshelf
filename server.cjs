@@ -5,6 +5,7 @@ const root = path.join(__dirname, 'dist');
 const publishedEditsPath = path.join(root, 'library-edits.json');
 const maxLibraryBytes = 1024 * 1024;
 const allowed = { '/': ['index.html', 'text/html; charset=utf-8'], '/index.html': ['index.html', 'text/html; charset=utf-8'], '/style.css': ['style.css', 'text/css'], '/model.js': ['model.js', 'text/javascript'], '/app.js': ['app.js', 'text/javascript'], '/library-edits.json': ['library-edits.json', 'application/json; charset=utf-8'] };
+allowed['/favicon.svg'] = ['favicon.svg', 'image/svg+xml'];
 allowed['/assets/vibe-coding-cover.jpg'] = ['assets/vibe-coding-cover.jpg', 'image/jpeg'];
 allowed['/assets/protocols-cover.jpg'] = ['assets/protocols-cover.jpg', 'image/jpeg'];
 allowed['/assets/cover-based-spines.png'] = ['assets/cover-based-spines.png', 'image/png'];
