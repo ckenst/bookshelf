@@ -33,7 +33,8 @@ test('new Audible titles have real cover provenance and preserve uncertain statu
  assert.equal(get('tiny-experiments').audibleObservation.progressPercent,0);
  assert.equal(get('goodnight-moon'),undefined);
  assert.equal(get('high-growth-handbook').format,'kindle');
- assert.ok(seedBooks.filter(b=>b.coverSource?.includes('m.media-amazon.com')).length>=38);
+ // Capitalism in America now uses the publisher's front cover instead of an Audible banner.
+ assert.ok(seedBooks.filter(b=>b.coverSource?.includes('m.media-amazon.com') || b.coverSource==='https://images3.penguinrandomhouse.com/cover/9780735222465').length>=38);
 });
 
 test('removed titles stay absent when merging an older saved browser library',()=>{

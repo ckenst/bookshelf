@@ -5,7 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { seedBooks, shelfBooks, shelfDimensions, isLocalLibrary, mergeLibrary, updateBook } = require('../dist/model.js');
 test('every displayed book has a real cover file and a source', () => {
-  assert.equal(shelfBooks(seedBooks).length, 176);
+  assert.equal(shelfBooks(seedBooks).length, 178);
   for (const b of shelfBooks(seedBooks)) {
     assert.ok(b.coverSource.startsWith('https://'));
     assert.ok(fs.existsSync(path.join(__dirname, '../dist', b.cover)));
@@ -89,7 +89,8 @@ test('library API validates and atomically persists tracked public edits', async
     assert.equal(saved.status, 200);
     assert.deepEqual(await saved.json(), { saved:true });
     assert.deepEqual(JSON.parse(fs.readFileSync(libraryPath, 'utf8')), expectedEdits);
-    assert.equal(fs.statSync(libraryPath).mode & 0o777, 0o644);
+    // Windows does not implement POSIX owner/group/other permission bits.
+    if (process.platform !== 'win32') assert.equal(fs.statSync(libraryPath).mode & 0o777, 0o644);
     const loaded = await fetch(`${base}/api/library`);
     const loadedBooks = (await loaded.json()).books;
     assert.equal(loadedBooks.length, seedBooks.length);

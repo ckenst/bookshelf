@@ -1,6 +1,6 @@
 (function () {
   const statuses = ['reading', 'finishing', 'finished', 'want-to-read', 'unknown', 'unfinished', 'unread', 'paused'];
-  const formats = ['unspecified', 'kindle', 'audible', 'both'];
+  const formats = ['unspecified', 'kindle', 'audible', 'both', 'physical-audible'];
   const seedBooks = [
     { id: 'vibe-coding', title: 'Vibe Coding', authors: 'Gene Kim & Steve Yegge', status: 'finishing', format: 'audible', notes: '', theme: 'vibe', addedAt: '2026-06-25', listeningEvents: [{ date: '2026-09-27', status: 'unfinished' }], subtitle: 'Building Production-Grade Software With GenAI, Chat, Agents, and Beyond', source: 'https://www.simonandschuster.com/books/Vibe-Coding/Gene-Kim/9781966280026' },
     { id: 'protocols', title: 'Protocols', authors: 'Andrew D. Huberman', status: 'reading', format: 'unspecified', notes: '', theme: 'protocols', subtitle: 'An Operating Manual for the Human Body', source: 'https://www.simonandschuster.com/books/Protocols/Andrew-D-Huberman/9781668032145' },
@@ -276,7 +276,7 @@
     "format": "audible",
     "notes": "",
     "cover": "assets/capitalism-in-america-cover.jpg",
-    "coverSource": "https://m.media-amazon.com/images/I/51D3yTnCsAL._SL320_.jpg",
+    "coverSource": "https://images3.penguinrandomhouse.com/cover/9780735222465",
     "source": "https://www.audible.com/pd/Capitalism-in-America-Audiobook/0525635653",
     "addedAt": "2023-07-30",
     "audibleObservation": {
@@ -2573,6 +2573,23 @@
     "source": "https://www.amazon.com/dp/B004GNFONK"
   }
 ]);
+  seedBooks.push(
+    {
+      id: 'fight-club', title: 'Fight Club', authors: 'Chuck Palahniuk',
+      addedAt: '2026-12-17', status: 'unread', format: 'both', notes: '', pages: 224,
+      cover: 'assets/fight-club-cover.jpg',
+      coverSource: 'https://cdn2.wwnorton.com/wwnproducts/TRADE/9/4/9780393355949/9780393355949_198.jpg',
+      source: 'https://wwnorton.co.uk/books/9780393355949-fight-club-f64509dc-f8b1-44cc-a73f-e03a87e96026'
+    },
+    {
+      id: 'beyond-vibe-coding', title: 'Beyond Vibe Coding', subtitle: 'From Coder to AI-Era Developer', authors: 'Addy Osmani',
+      addedAt: '2026-12-12', status: 'unread', format: 'physical-audible', notes: '', pages: 252,
+      cover: 'assets/beyond-vibe-coding-cover.jpg',
+      coverSource: 'https://images-us.bookshop.org/ingram/9798341634756.jpg?v=4a580f3d4e0e21329b9808edb8968713&width=600',
+      source: 'https://www.oreilly.com/library/view/beyond-vibe-coding/9798341634749/',
+      audibleSource: 'https://www.audible.com/pd/Beyond-Vibe-Coding-Audiobook/B0G1PF1VND'
+    }
+  );
   function filterBooks(books, query = '', status = 'all') {
     const search = query.trim().toLowerCase();
     return books.filter(b => `${b.title} ${b.authors}`.toLowerCase().includes(search) &&
