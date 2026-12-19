@@ -5,6 +5,19 @@
     "notes": "My first vibe coding book. I knew it was possibly outdated when I started reading it but it has a lot of practical insights. "
   },
   {
+    "id": "protocols",
+    "status": "paused"
+  },
+  {
+    "id": "the-nvidia-way",
+    "status": "reading",
+    "notes": "Such a timely and fascinating look at Nvidia and it's founders. "
+  },
+  {
+    "id": "engineering-management",
+    "status": "paused"
+  },
+  {
     "id": "wool",
     "format": "both",
     "notes": "I really enjoyed this book. After watching the first two seasons of Silo I was hooked on the concept. So I read all 3 books, back to back to back. "
@@ -20,7 +33,12 @@
     "notes": "I really enjoyed this book. After watching the first two seasons of Silo I was hooked on the concept. So I read all 3 books, back to back to back. "
   },
   {
+    "id": "the-phoenix-project",
+    "notes": "Such a great story about the transformation of a dysfunctional IT environment into a functional one. It's like someone wrote a biography but then changed all the names to protect the innocent. "
+  },
+  {
     "id": "kindle-b0gwrwg64j",
+    "status": "want-to-read",
     "format": "both",
     "notes": "I'm looking forward to reading this next!"
   },
@@ -38,7 +56,9 @@
   },
   {
     "id": "kindle-b00ihzs39a",
-    "status": "finished"
+    "status": "finished",
+    "format": "both",
+    "notes": "A fun read by a really funny person. Both the book and audiobook come across unique and entertaining due to Amy's creativity. For example having different people read different sections of the audio book by introducing them like you are on a show. Or just having fun in the \"recording booth\". "
   },
   {
     "id": "kindle-b06x1ct33r",
@@ -50,6 +70,10 @@
   },
   {
     "id": "kindle-b01n34idu6",
-    "notes": "For whatever reason I couldn't get very far in this book. I quickly discovered I was uninterested in it. "
+    "notes": "I quickly discovered after reading the first chapter or two that I was uninterested in it. It happens."
+  },
+  {
+    "id": "beyond-vibe-coding",
+    "status": "want-to-read"
   }
 ]

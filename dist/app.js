@@ -166,7 +166,7 @@
       const row = element('article', 'journal-row');
       const cover = coverImage(b, 'mini-cover official-cover'); cover.alt = '';
       const copy = element('div'); const title = element('button', 'row-title', b.title); title.type = 'button'; title.addEventListener('click', () => openBook(b.id));
-      const format = { kindle: ' · Kindle', audible: ' · Audible', both: ' · Kindle & Audible', unspecified: '' }[b.format];
+      const format = { kindle: ' · Kindle', audible: ' · Audiobook', both: ' · Kindle & Audiobook', 'physical-audible': ' · Physical & Audiobook', unspecified: '' }[b.format];
       copy.append(title, element('p', 'row-author', b.authors + format));
       if (formatBookHistory(b)) copy.append(element('p', 'row-history', formatBookHistory(b)));
       row.append(cover, copy, element('span', `status ${b.status}`, labels[b.status])); $('journal').append(row);

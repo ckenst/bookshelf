@@ -80,9 +80,12 @@ test('published shelf searches titles and authors, opens matches and restores al
   const app = await loadApp();
   assert.equal(app.spines().length, model.seedBooks.length);
   app.search('  vIbE CoDiNg  ');
-  assert.equal(app.spines().length, 1);
-  assert.equal(app.get('book-count').textContent, `1 of ${totalBooks} books`);
-  app.spines()[0].dispatch('click');
+  assert.deepEqual(app.spines().map(spine => spine.attributes['aria-label']).sort(), [
+    'Beyond Vibe Coding by Addy Osmani',
+    'Vibe Coding by Gene Kim & Steve Yegge'
+  ]);
+  assert.equal(app.get('book-count').textContent, `2 of ${totalBooks} books`);
+  app.spines().find(spine => spine.attributes['aria-label'].startsWith('Vibe Coding by ')).dispatch('click');
   assert.equal(app.get('detail-title').textContent, model.seedBooks.find(book => book.id === 'vibe-coding').title);
   assert.equal(app.get('book-dialog').open, true);
   app.search('YEGGE');
@@ -112,10 +115,10 @@ test('search resets year navigation and does not accumulate window drag listener
 test('local journal combines the public search with its reading status filter', async () => {
   const app = await loadApp(true);
   app.search('Vibe Coding');
-  assert.equal(app.spines().length, 1);
-  assert.equal(app.get('journal').children.length, 1);
+  assert.equal(app.spines().length, 2);
+  assert.equal(app.get('journal').children.length, 2);
   app.get('filter').value = 'finished';
   app.get('filter').dispatch('change');
-  assert.equal(app.spines().length, 1);
+  assert.equal(app.spines().length, 2);
   assert.equal(app.get('journal').children[0].className, 'empty');
 });
