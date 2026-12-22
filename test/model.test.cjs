@@ -235,3 +235,38 @@ test('visible book history shows known completion dates without Audible activity
  assert.ok(goal.audibleObservation);
  assert.ok(goal.listeningEvents?.length);
 });
+
+test('marking a book finished leaves the date unknown until explicitly entered', () => {
+ const books = updateBook(mergeLibrary([]), 'protocols', { status:'finished' });
+ assert.equal(books.find(book => book.id === 'protocols').finishedAt, undefined);
+ const dated = updateBook(books, 'protocols', { finishedAt:'2026-03-05', notes:'Keep this note' });
+ const rereading = updateBook(dated, 'protocols', { status:'reading' });
+ const book = rereading.find(book => book.id === 'protocols');
+ assert.equal(book.finishedAt, '2026-03-05');
+ assert.equal(book.status, 'reading');
+ assert.equal(book.notes, 'Keep this note');
+});
+
+test('completion dates must be real calendar dates or an explicit clear', () => {
+ const book = seedBooks.find(book => book.id === 'protocols');
+ for (const finishedAt of ['2025-02-29', '2024-04-31', '2024-02', '2024-02-29T00:00:00Z', '0000-01-01', '', 20240229]) {
+  assert.throws(() => updateBook([book], book.id, { finishedAt }), /completion date/i);
+  assert.throws(() => parseLibrary(JSON.stringify([{ ...book, finishedAt }])), /completion date/i);
+  assert.throws(() => parseLibraryEdits(JSON.stringify([{ id:book.id, finishedAt }])), /completion date/i);
+ }
+ assert.equal(updateBook([book], book.id, { finishedAt:'2024-02-29' })[0].finishedAt, '2024-02-29');
+});
+
+test('first browser sync keeps completion date overrides and leaves tracked dates alone for untouched books', () => {
+ const server = applyLibraryEdits(mergeLibrary([]), [{ id:'wool', finishedAt:'2025-02-20' }]);
+ let browser = updateBook(mergeLibrary([]), 'dust', { finishedAt:null, notes:'Keep this note' });
+ browser = updateBook(browser, 'shift', { finishedAt:'2025-06-19' });
+ const restored = mergeLibrary(parseLibrary(JSON.stringify(browser)));
+ const merged = mergeBrowserEdits(server, restored);
+ const get = id => merged.find(book => book.id === id);
+ assert.equal(get('wool').finishedAt, '2025-02-20');
+ assert.equal(get('dust').finishedAt, null);
+ assert.equal(get('dust').notes, 'Keep this note');
+ assert.equal(get('shift').finishedAt, '2025-06-19');
+ assert.equal(get('shift').status, 'finished');
+});

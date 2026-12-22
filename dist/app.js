@@ -80,6 +80,10 @@
     image.alt = `${b.title} — published book cover`;
     return image;
   }
+  function syncFinishedDateVisibility(book) {
+    $('finished-date-field').hidden = $('edit-status').value !== 'finished'
+      && !book.finishedAt && !$('edit-finished-at').value;
+  }
   function openBook(id) {
     const book = books.find(b => b.id === id); activeId = id;
     $('detail-title').textContent = book.title; $('detail-authors').textContent = book.authors;
@@ -88,7 +92,14 @@
     $('detail-history').textContent = formatBookHistory(book, localMode) || 'No added date supplied.';
     $('detail-status').className = `status detail-status ${book.status}`; $('detail-status').textContent = labels[book.status];
     $('detail-notes-section').hidden = !book.notes.trim(); $('detail-notes').textContent = book.notes;
-    if (localMode) { $('edit-status').value = book.status; $('edit-format').value = book.format; $('edit-notes').value = book.notes; $('edit-source').value = book.source || ''; }
+    if (localMode) {
+      $('edit-status').value = book.status;
+      $('edit-format').value = book.format;
+      $('edit-notes').value = book.notes;
+      $('edit-source').value = book.source || '';
+      $('edit-finished-at').value = book.finishedAt ?? '';
+      syncFinishedDateVisibility(book);
+    }
     const source = book.source;
     $('publisher-link').hidden = !source; if (source) $('publisher-link').href = source;
     $('book-dialog').showModal();
@@ -220,8 +231,29 @@
   $('book-dialog').addEventListener('click', e => { if (e.target === $('book-dialog')) { const r = e.target.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close(); } });
   $('search').addEventListener('input', () => { activeYear = 'all'; render(); });
   if (localMode) {
+  const activeBook = () => books.find(book => book.id === activeId);
+  $('edit-status').addEventListener('change', () => syncFinishedDateVisibility(activeBook()));
+  $('finish-today').addEventListener('click', () => {
+    const today = new Date();
+    const year = String(today.getFullYear()).padStart(4, '0');
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    $('edit-finished-at').value = [year, month, day].join('-');
+  });
+  $('clear-finished-date').addEventListener('click', () => {
+    $('edit-finished-at').value = '';
+    syncFinishedDateVisibility(activeBook());
+  });
   $('book-form').addEventListener('submit', async e => {
-    e.preventDefault(); const next = updateBook(books, activeId, { status: $('edit-status').value, format: $('edit-format').value, notes: $('edit-notes').value, source: $('edit-source').value });
+    e.preventDefault();
+    const finishedAt = $('edit-finished-at').value || (activeBook().finishedAt ? null : undefined);
+    const next = updateBook(books, activeId, {
+      status: $('edit-status').value,
+      format: $('edit-format').value,
+      notes: $('edit-notes').value,
+      source: $('edit-source').value,
+      finishedAt
+    });
     books = next; $('save-book').disabled = true;
     let browserSaved = true;
     try { localStorage.setItem(key, JSON.stringify(next)); } catch { browserSaved = false; }

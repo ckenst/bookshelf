@@ -2600,11 +2600,27 @@
     if (typeof value !== 'string' || value.length > 2048) return false;
     try { return new URL(value).protocol === 'https:'; } catch { return false; }
   }
+  function validateFinishedAt(value) {
+    if (value === undefined || value === null) return;
+    if (typeof value === 'string' && /^(?!0000)\d{4}-\d{2}-\d{2}$/.test(value)) {
+      const date = new Date(value);
+      if (Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value) return;
+    }
+    throw Error('Invalid completion date');
+  }
   function updateBook(books, id, patch) {
     if (patch.status !== undefined && !statuses.includes(patch.status)) throw Error('Unknown reading status');
     if (patch.format !== undefined && !formats.includes(patch.format)) throw Error('Unknown book format');
     if (patch.source !== undefined && !isValidSource(patch.source.trim())) throw Error('Publisher details must use HTTPS');
-    return books.map(b => b.id !== id ? b : { ...b, status: patch.status ?? b.status, format: patch.format ?? b.format, notes: typeof patch.notes === 'string' ? patch.notes : b.notes, source: patch.source === undefined ? b.source : patch.source.trim() });
+    validateFinishedAt(patch.finishedAt);
+    return books.map(b => b.id !== id ? b : {
+      ...b,
+      status: patch.status ?? b.status,
+      format: patch.format ?? b.format,
+      notes: typeof patch.notes === 'string' ? patch.notes : b.notes,
+      source: patch.source === undefined ? b.source : patch.source.trim(),
+      ...(patch.finishedAt === undefined ? {} : { finishedAt: patch.finishedAt })
+    });
   }
   function parseLibrary(text) {
     const books = JSON.parse(text);
@@ -2612,6 +2628,7 @@
     if (!Array.isArray(books) || !books.length) throw Error('Expected a library of books');
     for (const b of books) {
       if (!b || typeof b.id !== 'string' || ids.has(b.id) || typeof b.title !== 'string' || typeof b.authors !== 'string' || !statuses.includes(b.status) || !formats.includes(b.format) || typeof b.notes !== 'string' || (b.source !== undefined && !isValidSource(b.source))) throw Error('Invalid library record');
+      validateFinishedAt(b.finishedAt);
       ids.add(b.id);
     }
     return books;
@@ -2625,7 +2642,6 @@
       if ((old.statusRevision || 0) < (seed.statusRevision || 0)) { book.status = seed.status; book.statusRevision = seed.statusRevision; }
       if (book.status === 'unknown') book.status = 'unread';
       if (seed.addedAt) book.addedAt = seed.addedAt;
-      if (seed.finishedAt) book.finishedAt = seed.finishedAt;
       if (seed.audibleSource) book.audibleSource = seed.audibleSource;
       if (seed.cover) { book.cover = seed.cover; book.coverSource = seed.coverSource; }
       if (seed.audibleObservation) book.audibleObservation = { ...seed.audibleObservation };
@@ -2646,7 +2662,9 @@
         notes: browserBook.notes.trim() ? browserBook.notes : serverBook.notes,
         status: !seedBook || browserBook.status !== seedBook.status ? browserBook.status : serverBook.status,
         format: !seedBook || browserBook.format !== seedBook.format ? browserBook.format : serverBook.format,
-        source: !seedBook || browserBook.source !== seedBook.source ? browserBook.source : serverBook.source
+        source: !seedBook || browserBook.source !== seedBook.source ? browserBook.source : serverBook.source,
+        ...(browserBook.finishedAt !== undefined && browserBook.finishedAt !== seedBook?.finishedAt
+          ? { finishedAt: browserBook.finishedAt } : {})
       };
     });
     const serverIds = new Set(serverBooks.map(book => book.id));
@@ -2657,11 +2675,12 @@
     if (!Array.isArray(edits)) throw Error('Expected library edits');
     for (const edit of edits) {
       const keys = edit && Object.keys(edit);
-      if (!edit || typeof edit.id !== 'string' || !seedIds.has(edit.id) || ids.has(edit.id) || keys.some(key => !['id','status','format','notes','source'].includes(key)) || keys.length < 2) throw Error('Invalid library edit');
+      if (!edit || typeof edit.id !== 'string' || !seedIds.has(edit.id) || ids.has(edit.id) || keys.some(key => !['id','status','format','notes','source','finishedAt'].includes(key)) || keys.length < 2) throw Error('Invalid library edit');
       if (edit.status !== undefined && !statuses.includes(edit.status)) throw Error('Invalid library edit');
       if (edit.format !== undefined && !formats.includes(edit.format)) throw Error('Invalid library edit');
       if (edit.notes !== undefined && (typeof edit.notes !== 'string' || edit.notes.length > 20000)) throw Error('Invalid library edit');
       if (edit.source !== undefined && !isValidSource(edit.source)) throw Error('Invalid library edit');
+      validateFinishedAt(edit.finishedAt);
       ids.add(edit.id);
     }
     return edits;
@@ -2676,6 +2695,8 @@
       if (book.format !== seed.format) edit.format = book.format;
       if (book.notes !== seed.notes) edit.notes = book.notes;
       if ((book.source || '') !== (seed.source || '')) edit.source = book.source || '';
+      // A null date clears a seeded date; a missing date inherits it.
+      if (book.finishedAt !== undefined && book.finishedAt !== seed.finishedAt) edit.finishedAt = book.finishedAt;
       return Object.keys(edit).length > 1 ? [edit] : [];
     });
   }

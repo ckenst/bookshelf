@@ -53,7 +53,7 @@ test('book details show public notes, hide published status and keep local editi
   assert.match(html, /id="detail-status"/);
   assert.match(html, /id="detail-notes"/);
   assert.match(html, /id="edit-source" type="url"/);
-  assert.match(html, /href="style\.css\?v=20261107-status"/);
+  assert.match(html, /href="style\.css\?v=finished-date"/);
   assert.match(css, /html:not\(\.local-library\)[^{]*\.detail-status-line[^{]*\{display:none\}/);
   assert.doesNotMatch(html, /id="art-note"|Published cover shown above|visual estimates/);
   assert.match(app, /library-edits\.json/);
@@ -82,8 +82,14 @@ test('library API validates and atomically persists tracked public edits', async
   const privateServer = createServer({ libraryPath });
   await new Promise(resolve => privateServer.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${privateServer.address().port}`;
-  const books = updateBook(mergeLibrary([]), 'protocols', { status:'finished', format:'kindle', notes:'Public note', source:'https://www.amazon.com/protocols' });
-  const expectedEdits = [{ id:'protocols', status:'finished', format:'kindle', notes:'Public note', source:'https://www.amazon.com/protocols' }];
+  const withDate = updateBook(mergeLibrary([]), 'protocols', { status:'finished', format:'kindle', notes:'Public note', source:'https://www.amazon.com/protocols', finishedAt:'2026-03-05' });
+  const corrected = updateBook(withDate, 'shift', { finishedAt:'2025-06-19' });
+  const books = updateBook(corrected, 'dust', { finishedAt:null });
+  const expectedEdits = [
+    { id:'protocols', status:'finished', format:'kindle', notes:'Public note', source:'https://www.amazon.com/protocols', finishedAt:'2026-03-05' },
+    { id:'shift', finishedAt:'2025-06-19' },
+    { id:'dust', finishedAt:null }
+  ];
   try {
     const saved = await fetch(`${base}/api/library`, { method:'PUT', headers:{ 'Content-Type':'application/json', Origin:base }, body:JSON.stringify({ books }) });
     assert.equal(saved.status, 200);
@@ -94,7 +100,15 @@ test('library API validates and atomically persists tracked public edits', async
     const loaded = await fetch(`${base}/api/library`);
     const loadedBooks = (await loaded.json()).books;
     assert.equal(loadedBooks.length, seedBooks.length);
-    assert.equal(loadedBooks.find(book => book.id === 'protocols').notes, 'Public note');
+    const restored = mergeLibrary(loadedBooks);
+    const get = id => restored.find(book => book.id === id);
+    assert.equal(get('protocols').notes, 'Public note');
+    assert.equal(get('protocols').finishedAt, '2026-03-05');
+    assert.equal(get('shift').finishedAt, '2025-06-19');
+    assert.equal(get('dust').finishedAt, null);
+    const invalidBooks = books.map(book => book.id === 'dust' ? { ...book, finishedAt:'2026-02-30' } : book);
+    const invalidDate = await fetch(`${base}/api/library`, { method:'PUT', headers:{ 'Content-Type':'application/json', Origin:base }, body:JSON.stringify({ books:invalidBooks }) });
+    assert.equal(invalidDate.status, 422);
     const rejected = await fetch(`${base}/api/library`, { method:'PUT', headers:{ 'Content-Type':'application/json', Origin:'https://example.com' }, body:JSON.stringify({ books:[] }) });
     assert.equal(rejected.status, 403);
     assert.deepEqual(JSON.parse(fs.readFileSync(libraryPath, 'utf8')), expectedEdits);
