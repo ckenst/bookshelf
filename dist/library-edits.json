@@ -2,7 +2,8 @@
   {
     "id": "vibe-coding",
     "status": "finished",
-    "notes": "My first vibe coding book. I knew it was possibly outdated when I started reading it but it has a lot of practical insights. "
+    "notes": "My first vibe coding book. I knew it was possibly outdated when I started reading it but it has a lot of practical insights. ",
+    "finishedAt": "2026-11-07"
   },
   {
     "id": "protocols",
@@ -18,6 +19,10 @@
     "status": "paused"
   },
   {
+    "id": "the-goal",
+    "finishedAt": "2024-04-02"
+  },
+  {
     "id": "wool",
     "format": "both",
     "notes": "I really enjoyed this book. After watching the first two seasons of Silo I was hooked on the concept. So I read all 3 books, back to back to back. "
@@ -25,16 +30,83 @@
   {
     "id": "shift",
     "format": "both",
-    "notes": "I really enjoyed this book. After watching the first two seasons of Silo I was hooked on the concept. So I read all 3 books, back to back to back. "
+    "notes": "I really enjoyed this book. After watching the first two seasons of Silo I was hooked on the concept. So I read all 3 books, back to back to back. ",
+    "finishedAt": "2025-06-17"
   },
   {
     "id": "dust",
     "format": "both",
-    "notes": "I really enjoyed this book. After watching the first two seasons of Silo I was hooked on the concept. So I read all 3 books, back to back to back. "
+    "notes": "I really enjoyed this book. After watching the first two seasons of Silo I was hooked on the concept. So I read all 3 books, back to back to back. ",
+    "finishedAt": "2025-07-31"
+  },
+  {
+    "id": "digital-minimalism",
+    "finishedAt": "2025-05-28"
+  },
+  {
+    "id": "what-the-heck-is-eos",
+    "finishedAt": "2025-02-13"
+  },
+  {
+    "id": "the-worlds-i-see",
+    "finishedAt": "2025-02-06"
+  },
+  {
+    "id": "dune-messiah",
+    "finishedAt": "2026-05-17"
+  },
+  {
+    "id": "million-dollar-weekend",
+    "finishedAt": "2025-06-18"
+  },
+  {
+    "id": "friends-lovers-and-the-big-terrible-thing",
+    "notes": "Read around November 2023."
+  },
+  {
+    "id": "capitalism-in-america",
+    "finishedAt": "2023-09-23"
+  },
+  {
+    "id": "deep-work",
+    "finishedAt": "2024-08-28"
+  },
+  {
+    "id": "me",
+    "finishedAt": "2023-10-17"
+  },
+  {
+    "id": "greenlights",
+    "finishedAt": "2023-06-21"
+  },
+  {
+    "id": "love-pamela",
+    "finishedAt": "2023-03-01"
+  },
+  {
+    "id": "alexander-hamilton",
+    "finishedAt": "2023-04-19"
+  },
+  {
+    "id": "food-rules",
+    "finishedAt": "2022-11-06"
+  },
+  {
+    "id": "it-s-about-damn-time",
+    "finishedAt": "2022-09-19"
+  },
+  {
+    "id": "caffeine",
+    "finishedAt": "2022-09-24"
+  },
+  {
+    "id": "the-tales-of-beedle-the-bard",
+    "finishedAt": "2021-09-16"
   },
   {
     "id": "the-phoenix-project",
-    "notes": "Such a great story about the transformation of a dysfunctional IT environment into a functional one. It's like someone wrote a biography but then changed all the names to protect the innocent. "
+    "notes": "Such a great story about the transformation of a dysfunctional IT environment into a functional one. It's like someone wrote a biography but then changed all the names to protect the innocent. ",
+    "finishedAt": "2021-09-16"
   },
   {
     "id": "kindle-b0gwrwg64j",
@@ -58,7 +130,8 @@
     "id": "kindle-b00ihzs39a",
     "status": "finished",
     "format": "both",
-    "notes": "A fun read by a really funny person. Both the book and audiobook come across unique and entertaining due to Amy's creativity. For example having different people read different sections of the audio book by introducing them like you are on a show. Or just having fun in the \"recording booth\". "
+    "notes": "A fun read by a really funny person. Both the book and audiobook come across unique and entertaining due to Amy's creativity. For example having different people read different sections of the audio book by introducing them like you are on a show. Or just having fun in the \"recording booth\". ",
+    "finishedAt": "2026-11-30"
   },
   {
     "id": "kindle-b06x1ct33r",
