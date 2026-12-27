@@ -34,6 +34,7 @@ async function loadApp(local = false) {
     closest(selector) { return this.className.split(' ').includes(selector.slice(1)) ? this : this.parent?.closest(selector); }
     scrollTo({ left }) { this.scrollLeft = left; }
     showModal() { this.open = true; }
+    close() { this.open = false; }
   }
   const nodes = new Map();
   const get = id => {
@@ -50,19 +51,20 @@ async function loadApp(local = false) {
     querySelectorAll: selector => descendants(get('spines')).filter(node => node.className.split(' ').includes(selector.slice(1)))
   };
   const windowListeners = {};
+  const savedValues = new Map();
   const context = {
     BookshelfModel: model, document,
     location: { protocol: 'https:', hostname: local ? 'localhost' : 'bookshelf.example' },
-    localStorage: { getItem: () => null, setItem: () => {} },
+    localStorage: { getItem: key => savedValues.get(key) ?? null, setItem: (key, value) => savedValues.set(key, value) },
     fetch: async () => ({ ok: true, text: async () => '[]', json: async () => ({ books: model.mergeLibrary([]) }) }),
     requestAnimationFrame: callback => callback(), matchMedia: () => ({ matches: true }),
     window: { addEventListener: (name, callback) => (windowListeners[name] ??= []).push(callback) },
-    setTimeout, clearTimeout
+    setTimeout: callback => { callback(); return 0; }, clearTimeout: () => {}
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../dist/app.js'), 'utf8'), context);
   await new Promise(resolve => setImmediate(resolve));
   return {
-    get, document, windowListeners,
+    get, document, windowListeners, savedValues,
     search: value => { get('search').value = value; get('search').dispatch('input'); },
     spines: () => document.querySelectorAll('.spine')
   };
@@ -121,4 +123,14 @@ test('local journal combines the public search with its reading status filter', 
   app.get('filter').dispatch('change');
   assert.equal(app.spines().length, 2);
   assert.equal(app.get('journal').children[0].className, 'empty');
+});
+
+test('saving other details does not erase a month-precision completion date', async () => {
+  const app = await loadApp(true);
+  app.search('Source Code');
+  app.spines()[0].dispatch('click');
+  assert.equal(app.get('edit-finished-at').value, '');
+  await app.get('book-form').listeners.submit[0]({ preventDefault() {} });
+  const saved = JSON.parse(app.savedValues.get('personal-bookshelf-v1'));
+  assert.equal(saved.find(book => book.id === 'source-code').finishedAt, '2026-04');
 });

@@ -1,8 +1,23 @@
 # Artwork provenance
 
+## July and November 2025–2026 physical books
+
+- *Taking Testing Seriously: The Rapid Software Testing Approach* uses the real Wiley hardcover reference cover (ISBN 9781394253197; reference pagination 576 pages). Wiley credits James Bach and Michael Bolton.
+- *Software Testing Strategies: A Testing Guide for the 2020s* uses the real Packt cover (ISBN 9781837638024; 378 pages from a reference edition). The bibliographic record credits Matthew Heusser and Michael Larsen.
+- *How to Reduce the Cost of Software Testing* uses the real Auerbach/Routledge reference cover (ISBN 9781439861554; 340 pages). Routledge credits Matthew Heusser and Govind Kulkarni as editors.
+
+The exact cover image URLs are recorded in `cover-sources.json` and each book record. The user-provided physical acquisition dates are recorded separately from all reading and listening dates. Reference page counts only inform estimated spine sizing and do not claim to describe the user's exact edition.
+
+## 2025–2026 reading history
+
+- *The Hitchhiker's Guide to the Galaxy* uses the real cover from Open Library's 1979 Harmony Books book-club hardcover reference edition (207 pages). The user's edition and page count may differ.
+- *Software Testing with Generative AI* uses Manning's real published cover (ISBN 9781633437364, 304 pages). The cover and page count are publisher reference details, not a claim about the user's copy.
+
+The exact local cover image URLs are recorded in `cover-sources.json` and each book record. Page counts are used only for estimated spine sizing. User-provided completion and reading-start dates are stored at month precision when the exact day was not provided.
+
 ## April 2026 audiobook
 
-Source Code: My Beginnings was added in April 2026 and read in audiobook format in that month. The exact completion date is unknown, so no day is displayed or inferred.
+Source Code: My Beginnings was added and completed in audiobook format in April 2026. The exact completion day is unknown, so no day is displayed or inferred.
 
 The real published front cover is [Penguin Random House's hardcover reference edition](https://www.penguinrandomhouse.com/books/742811/source-code-by-bill-gates/9780593801581/), ISBN 9780593801581, with 336 reference pages. The 336-page count and cover describe a print reference edition, not the user's audiobook edition or an exact listening length.
 
@@ -17,7 +32,7 @@ Fight Club and Beyond Vibe Coding use real published front covers downloaded on 
 - Fight Club uses [Norton's paperback reference edition](https://wwnorton.co.uk/books/9780393355949-fight-club-f64509dc-f8b1-44cc-a73f-e03a87e96026), ISBN 9780393355949, with 224 reference pages.
 - Beyond Vibe Coding uses [Bookshop's O'Reilly print reference edition](https://bookshop.org/p/books/beyond-vibe-coding-from-coder-to-ai-era-developer-addy-osmani/c908e744d80a6b20), ISBN 9798341634756, with 252 reference pages.
 
-These covers and page counts describe reference editions, which may differ from the user's copies. Page counts supply visual size estimates only. Fight Club's Kindle and audiobook purchase date is December 17, 2026. Beyond Vibe Coding's December 12, 2026 added date records the audiobook purchase; the existing physical copy's purchase date is unknown. Neither purchase establishes reading progress, a start date, or a completion date.
+These covers and page counts describe reference editions, which may differ from the user's copies. Page counts supply visual size estimates only. Fight Club's Kindle and audiobook purchase date is December 17, 2026. Beyond Vibe Coding's physical copy was added July 8, 2026, and the audiobook was purchased December 12, 2026; these dates are stored separately. Neither purchase establishes reading progress, a start date, or a completion date.
 
 The book covers were downloaded from the official publisher on November 5, 2026. The website serves them locally without contacting the publisher.
 

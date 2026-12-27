@@ -11,9 +11,12 @@ test('physical and audiobook ownership survives editing, saving and browser merg
  assert.equal(book.format, 'physical-audible');
  assert.equal(book.notes, 'Keep my note');
  assert.equal(book.status, 'reading');
+ const physical = updateBook(mergeLibrary([]), 'protocols', { format:'physical' });
+ const restoredPhysical = applyLibraryEdits(mergeLibrary([]), parseLibraryEdits(JSON.stringify(extractLibraryEdits(physical))));
+ assert.equal(restoredPhysical.find(book => book.id === 'protocols').format, 'physical');
 });
-test('all 179 distinct books are retained and Vibe Coding is deduplicated', () => {
- assert.equal(seedBooks.length, 179);
+test('all 184 distinct books are retained and Vibe Coding is deduplicated', () => {
+ assert.equal(seedBooks.length, 184);
  assert.equal(seedBooks.filter(b => b.id === 'vibe-coding').length, 1);
  assert.equal(seedBooks.find(b => b.id === 'protocols').status, 'reading');
 });
@@ -38,8 +41,8 @@ test('all retained Kindle review entries display with real local covers', () => 
  const fs = require('node:fs');
  const path = require('node:path');
  const sources = require('../dist/assets/cover-sources.json');
- assert.equal(seedBooks.length, 179);
- assert.equal(shelfBooks(seedBooks).length, 179);
+ assert.equal(seedBooks.length, 184);
+ assert.equal(shelfBooks(seedBooks).length, 184);
  for (const book of seedBooks.filter(book => book.id.startsWith('kindle-'))) {
   assert.equal(book.format, 'kindle');
   assert.ok(book.coverSource?.startsWith('https://'), book.id);
@@ -72,7 +75,7 @@ test('new history appears for existing browser libraries without losing edits', 
  const old = [{ ...seedBooks[0], notes: 'Keep this note', status: 'finished', format: 'both' }, seedBooks[1]];
  delete old[0].addedAt; delete old[0].listeningEvents;
  const merged = mergeLibrary(old);
- assert.equal(merged.length, 179);
+ assert.equal(merged.length, 184);
  assert.equal(merged[0].notes, 'Keep this note');
  assert.equal(merged[0].status, 'finished');
  assert.equal(merged[0].format, 'both');
@@ -95,7 +98,7 @@ test('search and status filters distinguish active, unread and finished', () => 
  assert.equal(filterBooks(seedBooks, 'YEGGE', 'reading').length, 1);
  assert.equal(filterBooks(seedBooks, '', 'reading').length, 3);
  assert.equal(filterBooks(seedBooks, '', 'unfinished').length, 7);
- assert.equal(filterBooks(seedBooks, '', 'unread').length, 102);
+ assert.equal(filterBooks(seedBooks, '', 'unread').length, 105);
  assert.equal(filterBooks(seedBooks, '', 'finished')[0].id, 'the-goal');
 });
 test('edits preserve identity and history while rejecting invalid fields', () => {
@@ -181,7 +184,7 @@ test('new purchases and explicit completion dates are retained separately', () =
  assert.equal(seedBooks.filter(b => b.title.startsWith('The Pleasure of Finding Things Out')).length, 1);
  assert.equal(get('protocols').addedAt, '2026-10');
  assert.equal(get('engineering-management').addedAt, '2025-10-25');
- for (const [id,purchase,finish] of [['elon-musk','2025-08-22','2025-12-12'],['dust','2025-07-21','2025-08-01'],['shift','2025-06-04','2025-06-18'],['wool','2025-01-24','2025-02-19']]) {
+ for (const [id,purchase,finish] of [['elon-musk','2025-08-22','2025-10'],['dust','2025-07-21','2025-08-01'],['shift','2025-06-04','2025-06-18'],['wool','2025-01-24','2025-02-19']]) {
   assert.equal(get(id).addedAt,purchase); assert.equal(get(id).finishedAt,finish); assert.equal(get(id).status,'finished');
  }
  const old = seedBooks.map(b => ({...b,notes:'Preserve'}));
@@ -198,6 +201,82 @@ test('month precision never displays an invented day', () => {
  assert.equal(formatBookDate('2025-12-12'),'Dec 12, 2025');
 });
 
+test('reading chronology records only confirmed completion months and explicit starts', () => {
+ const get = id => seedBooks.find(book => book.id === id);
+ assert.equal(get('the-hitchhikers-guide-to-the-galaxy').authors, 'Douglas Adams');
+ assert.equal(get('the-hitchhikers-guide-to-the-galaxy').status, 'finished');
+ assert.equal(get('the-hitchhikers-guide-to-the-galaxy').finishedAt, '2025-11');
+ assert.equal(get('software-testing-with-generative-ai').authors, 'Mark Winteringham');
+ assert.equal(get('software-testing-with-generative-ai').status, 'paused');
+ assert.equal(get('software-testing-with-generative-ai').startedAt, '2025-11');
+ assert.equal(get('software-testing-with-generative-ai').addedAt, undefined);
+ assert.equal(get('engineering-management').startedAt, '2026-02');
+ assert.equal(get('engineering-management').finishedAt, undefined);
+ const fs = require('node:fs');
+ const savedEdits = fs.readFileSync(require.resolve('../dist/library-edits.json'), 'utf8');
+ assert.equal(applyLibraryEdits(mergeLibrary([]), parseLibraryEdits(savedEdits)).find(book => book.id === 'engineering-management').status, 'paused');
+ const coverSources = require('../dist/assets/cover-sources.json');
+ assert.equal(coverSources['the-hitchhikers-guide-to-the-galaxy'], get('the-hitchhikers-guide-to-the-galaxy').coverSource);
+ assert.equal(coverSources['software-testing-with-generative-ai'], get('software-testing-with-generative-ai').coverSource);
+ const { formatBookHistory } = require('../dist/model.js');
+ assert.equal(formatBookHistory(get('software-testing-with-generative-ai')), 'Started Nov 2025');
+ assert.equal(formatBookHistory(get('engineering-management')), 'Added Oct 25, 2025 · Started Feb 2026');
+ assert.equal(formatBookHistory(get('source-code')), 'Added Apr 2026 · Finished Apr 2026');
+ assert.throws(() => parseLibrary(JSON.stringify([{ ...get('software-testing-with-generative-ai'), startedAt:'2025-13' }])), /date/i);
+});
+
+test('physical acquisitions have exact added dates and published edition metadata', () => {
+ const get = id => seedBooks.find(book => book.id === id);
+ assert.equal(get('taking-testing-seriously').title, 'Taking Testing Seriously');
+ assert.equal(get('taking-testing-seriously').authors, 'James Bach & Michael Bolton');
+ assert.equal(get('taking-testing-seriously').format, 'physical');
+ assert.equal(get('taking-testing-seriously').addedAt, '2025-11-15');
+ assert.equal(get('software-testing-strategies').authors, 'Matthew Heusser & Michael Larsen');
+ assert.equal(get('software-testing-strategies').subtitle, 'A Testing Guide for the 2020s');
+ assert.equal(get('software-testing-strategies').format, 'physical');
+ assert.equal(get('software-testing-strategies').addedAt, '2025-11-15');
+ assert.equal(get('how-to-reduce-the-cost-of-software-testing').authors, 'Matthew Heusser & Govind Kulkarni (eds.)');
+ assert.equal(get('how-to-reduce-the-cost-of-software-testing').format, 'physical');
+ assert.equal(get('how-to-reduce-the-cost-of-software-testing').addedAt, '2026-07-16');
+ const beyond = get('beyond-vibe-coding');
+ assert.equal(beyond.format, 'physical-audible');
+ assert.equal(beyond.addedAt, '2026-07-08');
+ assert.equal(beyond.audibleAddedAt, '2026-12-12');
+ const staleBeyond = { ...beyond, addedAt:'2026-12-12', notes:'Keep this note' };
+ delete staleBeyond.audibleAddedAt;
+ const restoredBeyond = mergeLibrary([staleBeyond]).find(book => book.id === 'beyond-vibe-coding');
+ assert.equal(restoredBeyond.addedAt, '2026-07-08');
+ assert.equal(restoredBeyond.audibleAddedAt, '2026-12-12');
+ assert.equal(restoredBeyond.notes, 'Keep this note');
+ const { formatBookHistory } = require('../dist/model.js');
+ assert.equal(formatBookHistory(beyond), 'Added Jul 8, 2026 · Audiobook added Dec 12, 2026');
+ for (const id of ['taking-testing-seriously','software-testing-strategies','how-to-reduce-the-cost-of-software-testing']) {
+  const book = get(id);
+  assert.equal(book.status, 'unread');
+  assert.equal(require('../dist/assets/cover-sources.json')[id], book.coverSource);
+ }
+});
+
+test('completion date corrections migrate stale browser data while preserving user edits', () => {
+ assert.throws(() => parseLibrary(JSON.stringify([{ ...seedBooks.find(book => book.id === 'elon-musk'), finishedAtRevision:'1' }])), /Invalid library record/);
+ const old = seedBooks.map(book => ({ ...book, notes:'Keep this note' }));
+ const oldElon = old.find(book => book.id === 'elon-musk');
+ oldElon.finishedAt = '2025-12-12';
+ delete oldElon.finishedAtRevision;
+ oldElon.status = 'paused';
+ const oldSourceCode = old.find(book => book.id === 'source-code');
+ oldSourceCode.finishedAt = '2026-09-26';
+ delete oldSourceCode.finishedAtRevision;
+ const migrated = mergeLibrary(old);
+ assert.equal(migrated.find(book => book.id === 'elon-musk').finishedAt, '2025-10');
+ assert.equal(migrated.find(book => book.id === 'source-code').finishedAt, '2026-04');
+ assert.ok(migrated.every(book => book.notes === 'Keep this note'));
+ const browserMerged = mergeBrowserEdits(mergeLibrary([]), old);
+ assert.equal(browserMerged.find(book => book.id === 'elon-musk').finishedAt, '2025-10');
+ assert.equal(browserMerged.find(book => book.id === 'elon-musk').status, 'paused');
+ assert.equal(browserMerged.find(book => book.id === 'source-code').finishedAt, '2026-04');
+});
+
 
 test('sample-only titles are excluded and every reviewed book has its chosen status', () => {
  const sourceCode = seedBooks.find(b => b.id === 'source-code');
@@ -207,7 +286,7 @@ test('sample-only titles are excluded and every reviewed book has its chosen sta
  assert.equal(sourceCode.addedAt, '2026-04');
  assert.equal(sourceCode.status, 'finished');
  assert.equal(sourceCode.format, 'audible');
- assert.equal(sourceCode.finishedAt, undefined);
+ assert.equal(sourceCode.finishedAt, '2026-04');
  const review = {
   'the-profiteers':'paused', 'caffeine':'finished', 'the-tales-of-beedle-the-bard':'finished',
   'the-age-of-surveillance-capitalism':'paused', 'an-elegant-puzzle-systems-of-engineering-management':'paused',
@@ -217,7 +296,7 @@ test('sample-only titles are excluded and every reviewed book has its chosen sta
   'million-dollar-weekend':'finished', 'dune-messiah':'finished', 'what-the-heck-is-eos':'finished',
   'radical-candor-fully-revised-updated-edition':'unread', 'tiny-experiments':'paused'
  };
- assert.equal(seedBooks.length,179);
+ assert.equal(seedBooks.length,184);
  for (const [id,status] of Object.entries(review)) assert.equal(seedBooks.find(b=>b.id===id)?.status,status,id);
  for (const id of ['it-s-not-luck','dreamland','invent-and-wander']) {
   assert.equal(seedBooks.find(b=>b.id===id),undefined);
@@ -236,7 +315,7 @@ test('sample-only titles are excluded and every reviewed book has its chosen sta
 test('visible book history shows known completion dates without Audible activity', () => {
  const { formatBookHistory } = require('../dist/model.js');
  const completed = seedBooks.find(b => b.id === 'elon-musk');
- assert.equal(formatBookHistory(completed), 'Added Aug 22, 2025 · Finished Dec 12, 2025');
+ assert.equal(formatBookHistory(completed), 'Added Aug 22, 2025 · Finished Oct 2025');
  assert.equal(formatBookHistory(completed, false), 'Added Aug 22, 2025');
  const goal = seedBooks.find(b => b.id === 'the-goal');
  assert.equal(formatBookHistory(goal), 'Added Jan 18, 2024');
@@ -257,12 +336,15 @@ test('marking a book finished leaves the date unknown until explicitly entered',
 
 test('completion dates must be real calendar dates or an explicit clear', () => {
  const book = seedBooks.find(book => book.id === 'protocols');
- for (const finishedAt of ['2025-02-29', '2024-04-31', '2024-02', '2024-02-29T00:00:00Z', '0000-01-01', '', 20240229]) {
+ for (const finishedAt of ['2025-02-29', '2024-04-31', '2024-13', '2024-00', '2024-02-29T00:00:00Z', '0000-01', '', 20240229]) {
   assert.throws(() => updateBook([book], book.id, { finishedAt }), /completion date/i);
   assert.throws(() => parseLibrary(JSON.stringify([{ ...book, finishedAt }])), /completion date/i);
   assert.throws(() => parseLibraryEdits(JSON.stringify([{ id:book.id, finishedAt }])), /completion date/i);
  }
  assert.equal(updateBook([book], book.id, { finishedAt:'2024-02-29' })[0].finishedAt, '2024-02-29');
+ assert.equal(updateBook([book], book.id, { finishedAt:'2024-02' })[0].finishedAt, '2024-02');
+ assert.equal(parseLibrary(JSON.stringify([{ ...book, finishedAt:'2024-02' }]))[0].finishedAt, '2024-02');
+ assert.equal(parseLibraryEdits(JSON.stringify([{ id:book.id, finishedAt:'2024-02' }]))[0].finishedAt, '2024-02');
 });
 
 test('first browser sync keeps completion date overrides and leaves tracked dates alone for untouched books', () => {

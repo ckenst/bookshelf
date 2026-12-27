@@ -8,7 +8,7 @@ test('Audible observations preserve confirmed status and never invent completion
  assert.equal(get('the-goal').audibleObservation.progressPercent,99);
  assert.equal(get('elon-musk').audibleObservation.progressPercent,0);
  assert.equal(get('elon-musk').status,'finished');
- assert.equal(get('elon-musk').finishedAt,'2025-12-12');
+ assert.equal(get('elon-musk').finishedAt,'2025-10');
  assert.equal(get('engineering-management').audibleObservation.observedAt,'2026-06-12');
  assert.equal(get('engineering-management').listeningEvents[0].date,'2026-02-12');
  assert.equal(get('engineering-management').status,'reading');

@@ -1,6 +1,6 @@
 (function () {
   const statuses = ['reading', 'finishing', 'finished', 'want-to-read', 'unknown', 'unfinished', 'unread', 'paused'];
-  const formats = ['unspecified', 'kindle', 'audible', 'both', 'physical-audible'];
+  const formats = ['unspecified', 'kindle', 'audible', 'both', 'physical', 'physical-audible'];
   const seedBooks = [
     { id: 'vibe-coding', title: 'Vibe Coding', authors: 'Gene Kim & Steve Yegge', status: 'finishing', format: 'audible', notes: '', theme: 'vibe', addedAt: '2026-06-25', listeningEvents: [{ date: '2026-09-27', status: 'unfinished' }], subtitle: 'Building Production-Grade Software With GenAI, Chat, Agents, and Beyond', source: 'https://www.simonandschuster.com/books/Vibe-Coding/Gene-Kim/9781966280026' },
     { id: 'protocols', title: 'Protocols', authors: 'Andrew D. Huberman', status: 'reading', format: 'unspecified', notes: '', theme: 'protocols', subtitle: 'An Operating Manual for the Human Body', source: 'https://www.simonandschuster.com/books/Protocols/Andrew-D-Huberman/9781668032145' },
@@ -2575,6 +2575,41 @@
 ]);
   seedBooks.push(
     {
+      id: 'taking-testing-seriously', title: 'Taking Testing Seriously', subtitle: 'The Rapid Software Testing Approach',
+      authors: 'James Bach & Michael Bolton', addedAt: '2025-11-15', status: 'unread', format: 'physical',
+      notes: '', pages: 576, cover: 'assets/taking-testing-seriously-cover.jpg',
+      coverSource: 'https://media.wiley.com/product_data/coverImage300/92/13942531/1394253192.jpg',
+      source: 'https://www.wiley.com/en-us/shop/general-introductory-computer-science/taking-testing-seriously-the-rapid-software-testing-approach-p-9781394253197'
+    },
+    {
+      id: 'software-testing-strategies', title: 'Software Testing Strategies', subtitle: 'A Testing Guide for the 2020s',
+      authors: 'Matthew Heusser & Michael Larsen', addedAt: '2025-11-15', status: 'unread', format: 'physical',
+      notes: '', pages: 378, cover: 'assets/software-testing-strategies-cover.jpg',
+      coverSource: 'https://static.packt-cdn.com/products/9781837638024/cover/smaller',
+      source: 'https://openlibrary.org/books/OL50645305M/Software_Testing_Strategies'
+    },
+    {
+      id: 'how-to-reduce-the-cost-of-software-testing', title: 'How to Reduce the Cost of Software Testing',
+      authors: 'Matthew Heusser & Govind Kulkarni (eds.)', addedAt: '2026-07-16', status: 'unread', format: 'physical',
+      notes: '', pages: 340, cover: 'assets/how-to-reduce-the-cost-of-software-testing-cover.jpg',
+      coverSource: 'https://images.routledge.com/common/jackets/crclarge/978143986/9781439861554.jpg',
+      source: 'https://www.routledge.com/How-to-Reduce-the-Cost-of-Software-Testing/Heusser-Kulkarni/p/book/9781439861554'
+    },
+    {
+      id: 'the-hitchhikers-guide-to-the-galaxy', title: "The Hitchhiker's Guide to the Galaxy", authors: 'Douglas Adams',
+      status: 'finished', format: 'unspecified', notes: '', finishedAt: '2025-11', pages: 207,
+      cover: 'assets/the-hitchhikers-guide-to-the-galaxy-cover.jpg',
+      coverSource: 'https://covers.openlibrary.org/b/id/12986869-L.jpg',
+      source: 'https://openlibrary.org/books/OL17837787M/The_Hitchhikers_Guide_to_the_Galaxy'
+    },
+    {
+      id: 'software-testing-with-generative-ai', title: 'Software Testing with Generative AI', authors: 'Mark Winteringham',
+      status: 'paused', format: 'unspecified', notes: '', startedAt: '2025-11', pages: 304,
+      cover: 'assets/software-testing-with-generative-ai-cover.jpg',
+      coverSource: 'https://images.manning.com/360/480/resize/book/e/aa8b95d-9f08-4bc3-b5d4-3b99d7397d4a/Winteringham-HI.png',
+      source: 'https://www.manning.com/books/software-testing-with-generative-ai'
+    },
+    {
       id: 'source-code', title: 'Source Code', subtitle: 'My Beginnings', authors: 'Bill Gates',
       addedAt: '2026-04', status: 'finished', format: 'audible', notes: '', pages: 336,
       cover: 'assets/source-code-cover.jpg',
@@ -2590,13 +2625,20 @@
     },
     {
       id: 'beyond-vibe-coding', title: 'Beyond Vibe Coding', subtitle: 'From Coder to AI-Era Developer', authors: 'Addy Osmani',
-      addedAt: '2026-12-12', status: 'unread', format: 'physical-audible', notes: '', pages: 252,
+      addedAt: '2026-07-08', audibleAddedAt: '2026-12-12', status: 'unread', format: 'physical-audible', notes: '', pages: 252,
       cover: 'assets/beyond-vibe-coding-cover.jpg',
       coverSource: 'https://images-us.bookshop.org/ingram/9798341634756.jpg?v=4a580f3d4e0e21329b9808edb8968713&width=600',
       source: 'https://www.oreilly.com/library/view/beyond-vibe-coding/9798341634749/',
       audibleSource: 'https://www.audible.com/pd/Beyond-Vibe-Coding-Audiobook/B0G1PF1VND'
     }
   );
+  seedBooks.find(book => book.id === 'engineering-management').startedAt = '2026-02';
+  const completionDateCorrections = { 'elon-musk': '2025-10', 'source-code': '2026-04' };
+  for (const [id, finishedAt] of Object.entries(completionDateCorrections)) {
+    const book = seedBooks.find(item => item.id === id);
+    book.finishedAt = finishedAt;
+    book.finishedAtRevision = 1;
+  }
   function filterBooks(books, query = '', status = 'all') {
     const search = query.trim().toLowerCase();
     return books.filter(b => `${b.title} ${b.authors}`.toLowerCase().includes(search) &&
@@ -2607,26 +2649,33 @@
     if (typeof value !== 'string' || value.length > 2048) return false;
     try { return new URL(value).protocol === 'https:'; } catch { return false; }
   }
-  function validateFinishedAt(value) {
+  function validateHistoryDate(value, label) {
     if (value === undefined || value === null) return;
+    if (typeof value === 'string' && /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(value)) return;
     if (typeof value === 'string' && /^(?!0000)\d{4}-\d{2}-\d{2}$/.test(value)) {
       const date = new Date(value);
       if (Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value) return;
     }
-    throw Error('Invalid completion date');
+    throw Error(`Invalid ${label}`);
   }
+  function validateFinishedAt(value) { validateHistoryDate(value, 'completion date'); }
+  function validateStartedAt(value) { validateHistoryDate(value, 'start date'); }
   function updateBook(books, id, patch) {
     if (patch.status !== undefined && !statuses.includes(patch.status)) throw Error('Unknown reading status');
     if (patch.format !== undefined && !formats.includes(patch.format)) throw Error('Unknown book format');
     if (patch.source !== undefined && !isValidSource(patch.source.trim())) throw Error('Publisher details must use HTTPS');
     validateFinishedAt(patch.finishedAt);
+    const seed = seedBooks.find(book => book.id === id);
     return books.map(b => b.id !== id ? b : {
       ...b,
       status: patch.status ?? b.status,
       format: patch.format ?? b.format,
       notes: typeof patch.notes === 'string' ? patch.notes : b.notes,
       source: patch.source === undefined ? b.source : patch.source.trim(),
-      ...(patch.finishedAt === undefined ? {} : { finishedAt: patch.finishedAt })
+      ...(patch.finishedAt === undefined ? {} : {
+        finishedAt: patch.finishedAt,
+        ...(seed?.finishedAtRevision ? { finishedAtRevision: seed.finishedAtRevision } : {})
+      })
     });
   }
   function parseLibrary(text) {
@@ -2635,7 +2684,10 @@
     if (!Array.isArray(books) || !books.length) throw Error('Expected a library of books');
     for (const b of books) {
       if (!b || typeof b.id !== 'string' || ids.has(b.id) || typeof b.title !== 'string' || typeof b.authors !== 'string' || !statuses.includes(b.status) || !formats.includes(b.format) || typeof b.notes !== 'string' || (b.source !== undefined && !isValidSource(b.source))) throw Error('Invalid library record');
+      if (b.finishedAtRevision !== undefined && (!Number.isInteger(b.finishedAtRevision) || b.finishedAtRevision < 0)) throw Error('Invalid library record');
       validateFinishedAt(b.finishedAt);
+      validateStartedAt(b.startedAt);
+      validateHistoryDate(b.audibleAddedAt, 'audiobook added date');
       ids.add(b.id);
     }
     return books;
@@ -2647,8 +2699,13 @@
       if (!old) return { ...seed };
       const book = { ...seed, ...old, ...artwork[seed.id], authors: seed.authors };
       if ((old.statusRevision || 0) < (seed.statusRevision || 0)) { book.status = seed.status; book.statusRevision = seed.statusRevision; }
+      if ((old.finishedAtRevision || 0) < (seed.finishedAtRevision || 0)) {
+        book.finishedAt = seed.finishedAt;
+        book.finishedAtRevision = seed.finishedAtRevision;
+      }
       if (book.status === 'unknown') book.status = 'unread';
       if (seed.addedAt) book.addedAt = seed.addedAt;
+      if (seed.audibleAddedAt) book.audibleAddedAt = seed.audibleAddedAt;
       if (seed.audibleSource) book.audibleSource = seed.audibleSource;
       if (seed.cover) { book.cover = seed.cover; book.coverSource = seed.coverSource; }
       if (seed.audibleObservation) book.audibleObservation = { ...seed.audibleObservation };
@@ -2664,14 +2721,18 @@
     const merged = serverBooks.map(serverBook => {
       const browserBook = browserById.get(serverBook.id), seedBook = seedById.get(serverBook.id);
       if (!browserBook) return serverBook;
+      const outdatedCompletion = (browserBook.finishedAtRevision || 0) < (seedBook?.finishedAtRevision || 0);
       return {
         ...serverBook,
         notes: browserBook.notes.trim() ? browserBook.notes : serverBook.notes,
         status: !seedBook || browserBook.status !== seedBook.status ? browserBook.status : serverBook.status,
         format: !seedBook || browserBook.format !== seedBook.format ? browserBook.format : serverBook.format,
         source: !seedBook || browserBook.source !== seedBook.source ? browserBook.source : serverBook.source,
-        ...(browserBook.finishedAt !== undefined && browserBook.finishedAt !== seedBook?.finishedAt
-          ? { finishedAt: browserBook.finishedAt } : {})
+        ...(outdatedCompletion
+          ? { finishedAt: serverBook.finishedAt, finishedAtRevision: seedBook.finishedAtRevision }
+          : browserBook.finishedAt !== undefined && browserBook.finishedAt !== seedBook?.finishedAt
+            ? { finishedAt: browserBook.finishedAt, ...(browserBook.finishedAtRevision ? { finishedAtRevision: browserBook.finishedAtRevision } : {}) }
+            : {})
       };
     });
     const serverIds = new Set(serverBooks.map(book => book.id));
@@ -2750,6 +2811,8 @@
   function formatBookHistory(book, includeCompletion = true) {
     const lines = [];
     if (book.addedAt) lines.push('Added ' + formatBookDate(book.addedAt));
+    if (book.audibleAddedAt) lines.push('Audiobook added ' + formatBookDate(book.audibleAddedAt));
+    if (includeCompletion && book.startedAt) lines.push('Started ' + formatBookDate(book.startedAt));
     if (includeCompletion && book.finishedAt) lines.push('Finished ' + formatBookDate(book.finishedAt));
     return lines.join(' · ');
   }

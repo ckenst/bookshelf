@@ -5,7 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { seedBooks, shelfBooks, shelfDimensions, isLocalLibrary, mergeLibrary, updateBook } = require('../dist/model.js');
 test('every displayed book has a real cover file and a source', () => {
-  assert.equal(shelfBooks(seedBooks).length, 179);
+  assert.equal(shelfBooks(seedBooks).length, 184);
   for (const b of shelfBooks(seedBooks)) {
     assert.ok(b.coverSource.startsWith('https://'));
     assert.ok(fs.existsSync(path.join(__dirname, '../dist', b.cover)));
@@ -77,6 +77,7 @@ test('book details show public notes, hide published status and keep local editi
   assert.match(html, /id="detail-status"/);
   assert.match(html, /id="detail-notes"/);
   assert.match(html, /id="edit-source" type="url"/);
+  assert.match(html, /<option value="physical">Physical<\/option>/);
   assert.match(html, /href="style\.css\?v=finished-date"/);
   assert.match(css, /html:not\(\.local-library\)[^{]*\.detail-status-line[^{]*\{display:none\}/);
   assert.doesNotMatch(html, /id="art-note"|Published cover shown above|visual estimates/);

@@ -10,6 +10,7 @@
   const labels = { reading: 'Reading', finishing: 'Nearly finished', paused: 'Paused', finished: 'Finished', 'want-to-read': 'Want to read', unknown: 'Unread', unread: 'Unread', unfinished: 'Not finished' };
   let books = mergeLibrary([]);
   let activeId;
+  let finishedAtChanged = false;
   let activeYear = 'all';
   let toastTimer;
   let tooltipTarget;
@@ -86,6 +87,7 @@
   }
   function openBook(id) {
     const book = books.find(b => b.id === id); activeId = id;
+    finishedAtChanged = false;
     $('detail-title').textContent = book.title; $('detail-authors').textContent = book.authors;
     $('detail-subtitle').textContent = book.subtitle || '';
     $('detail-cover').replaceChildren(coverImage(book, 'detail-cover-image'));
@@ -97,7 +99,7 @@
       $('edit-format').value = book.format;
       $('edit-notes').value = book.notes;
       $('edit-source').value = book.source || '';
-      $('edit-finished-at').value = book.finishedAt ?? '';
+      $('edit-finished-at').value = /^\d{4}-\d{2}-\d{2}$/.test(book.finishedAt || '') ? book.finishedAt : '';
       syncFinishedDateVisibility(book);
     }
     const source = book.source;
@@ -177,7 +179,7 @@
       const row = element('article', 'journal-row');
       const cover = coverImage(b, 'mini-cover official-cover'); cover.alt = '';
       const copy = element('div'); const title = element('button', 'row-title', b.title); title.type = 'button'; title.addEventListener('click', () => openBook(b.id));
-      const format = { kindle: ' · Kindle', audible: ' · Audiobook', both: ' · Kindle & Audiobook', 'physical-audible': ' · Physical & Audiobook', unspecified: '' }[b.format];
+      const format = { kindle: ' · Kindle', audible: ' · Audiobook', both: ' · Kindle & Audiobook', physical: ' · Physical', 'physical-audible': ' · Physical & Audiobook', unspecified: '' }[b.format];
       copy.append(title, element('p', 'row-author', b.authors + format));
       if (formatBookHistory(b)) copy.append(element('p', 'row-history', formatBookHistory(b)));
       row.append(cover, copy, element('span', `status ${b.status}`, labels[b.status])); $('journal').append(row);
@@ -233,20 +235,23 @@
   if (localMode) {
   const activeBook = () => books.find(book => book.id === activeId);
   $('edit-status').addEventListener('change', () => syncFinishedDateVisibility(activeBook()));
+  $('edit-finished-at').addEventListener('input', () => { finishedAtChanged = true; });
   $('finish-today').addEventListener('click', () => {
     const today = new Date();
     const year = String(today.getFullYear()).padStart(4, '0');
     const month = String(today.getMonth() + 1).padStart(2, '0');
     const day = String(today.getDate()).padStart(2, '0');
     $('edit-finished-at').value = [year, month, day].join('-');
+    finishedAtChanged = true;
   });
   $('clear-finished-date').addEventListener('click', () => {
     $('edit-finished-at').value = '';
+    finishedAtChanged = true;
     syncFinishedDateVisibility(activeBook());
   });
   $('book-form').addEventListener('submit', async e => {
     e.preventDefault();
-    const finishedAt = $('edit-finished-at').value || (activeBook().finishedAt ? null : undefined);
+    const finishedAt = finishedAtChanged ? ($('edit-finished-at').value || null) : undefined;
     const next = updateBook(books, activeId, {
       status: $('edit-status').value,
       format: $('edit-format').value,

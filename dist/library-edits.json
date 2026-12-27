@@ -57,11 +57,12 @@
   },
   {
     "id": "million-dollar-weekend",
-    "finishedAt": "2025-06-18"
+    "finishedAt": "2025-12-18"
   },
   {
     "id": "friends-lovers-and-the-big-terrible-thing",
-    "notes": "Read around November 2023."
+    "notes": "The Big Terrible thing had been with him for a long time. ",
+    "finishedAt": "2023-12-12"
   },
   {
     "id": "capitalism-in-america",
@@ -147,8 +148,7 @@
   },
   {
     "id": "source-code",
-    "notes": "Great insights into \"Trey\" Gates or Bill Gates III and how he came up. ",
-    "finishedAt": "2026-09-26"
+    "notes": "Great insights into \"Trey\" Gates or Bill Gates III and how he came up. "
   },
   {
     "id": "beyond-vibe-coding",
