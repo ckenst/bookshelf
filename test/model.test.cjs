@@ -15,8 +15,8 @@ test('physical and audiobook ownership survives editing, saving and browser merg
  const restoredPhysical = applyLibraryEdits(mergeLibrary([]), parseLibraryEdits(JSON.stringify(extractLibraryEdits(physical))));
  assert.equal(restoredPhysical.find(book => book.id === 'protocols').format, 'physical');
 });
-test('all 184 distinct books are retained and Vibe Coding is deduplicated', () => {
- assert.equal(seedBooks.length, 184);
+test('all 185 distinct books are retained and Vibe Coding is deduplicated', () => {
+ assert.equal(seedBooks.length, 185);
  assert.equal(seedBooks.filter(b => b.id === 'vibe-coding').length, 1);
  assert.equal(seedBooks.find(b => b.id === 'protocols').status, 'reading');
 });
@@ -41,8 +41,8 @@ test('all retained Kindle review entries display with real local covers', () => 
  const fs = require('node:fs');
  const path = require('node:path');
  const sources = require('../dist/assets/cover-sources.json');
- assert.equal(seedBooks.length, 184);
- assert.equal(shelfBooks(seedBooks).length, 184);
+ assert.equal(seedBooks.length, 185);
+ assert.equal(shelfBooks(seedBooks).length, 185);
  for (const book of seedBooks.filter(book => book.id.startsWith('kindle-'))) {
   assert.equal(book.format, 'kindle');
   assert.ok(book.coverSource?.startsWith('https://'), book.id);
@@ -75,7 +75,7 @@ test('new history appears for existing browser libraries without losing edits', 
  const old = [{ ...seedBooks[0], notes: 'Keep this note', status: 'finished', format: 'both' }, seedBooks[1]];
  delete old[0].addedAt; delete old[0].listeningEvents;
  const merged = mergeLibrary(old);
- assert.equal(merged.length, 184);
+ assert.equal(merged.length, 185);
  assert.equal(merged[0].notes, 'Keep this note');
  assert.equal(merged[0].status, 'finished');
  assert.equal(merged[0].format, 'both');
@@ -98,7 +98,7 @@ test('search and status filters distinguish active, unread and finished', () => 
  assert.equal(filterBooks(seedBooks, 'YEGGE', 'reading').length, 1);
  assert.equal(filterBooks(seedBooks, '', 'reading').length, 3);
  assert.equal(filterBooks(seedBooks, '', 'unfinished').length, 7);
- assert.equal(filterBooks(seedBooks, '', 'unread').length, 105);
+ assert.equal(filterBooks(seedBooks, '', 'unread').length, 106);
  assert.equal(filterBooks(seedBooks, '', 'finished')[0].id, 'the-goal');
 });
 test('edits preserve identity and history while rejecting invalid fields', () => {
@@ -205,23 +205,35 @@ test('reading chronology records only confirmed completion months and explicit s
  const get = id => seedBooks.find(book => book.id === id);
  assert.equal(get('the-hitchhikers-guide-to-the-galaxy').authors, 'Douglas Adams');
  assert.equal(get('the-hitchhikers-guide-to-the-galaxy').status, 'finished');
- assert.equal(get('the-hitchhikers-guide-to-the-galaxy').finishedAt, '2025-11');
+ assert.equal(get('the-hitchhikers-guide-to-the-galaxy').addedAt, '2025-11');
+ assert.equal(get('the-hitchhikers-guide-to-the-galaxy').finishedAt, '2025-11-25');
  assert.equal(get('software-testing-with-generative-ai').authors, 'Mark Winteringham');
  assert.equal(get('software-testing-with-generative-ai').status, 'paused');
- assert.equal(get('software-testing-with-generative-ai').startedAt, '2025-11');
- assert.equal(get('software-testing-with-generative-ai').addedAt, undefined);
+ assert.equal(get('software-testing-with-generative-ai').startedAt, '2025-11-26');
+ assert.equal(get('software-testing-with-generative-ai').addedAt, '2024-12-20');
  assert.equal(get('engineering-management').startedAt, '2026-02');
  assert.equal(get('engineering-management').finishedAt, undefined);
  const fs = require('node:fs');
  const savedEdits = fs.readFileSync(require.resolve('../dist/library-edits.json'), 'utf8');
- assert.equal(applyLibraryEdits(mergeLibrary([]), parseLibraryEdits(savedEdits)).find(book => book.id === 'engineering-management').status, 'paused');
+ const restoredSavedEdits = applyLibraryEdits(mergeLibrary([]), parseLibraryEdits(savedEdits));
+ assert.equal(restoredSavedEdits.find(book => book.id === 'engineering-management').status, 'paused');
+ assert.equal(restoredSavedEdits.find(book => book.id === 'the-hitchhikers-guide-to-the-galaxy').finishedAt, '2025-11-25');
+ assert.equal(restoredSavedEdits.find(book => book.id === 'the-hitchhikers-guide-to-the-galaxy').format, 'audible');
  const coverSources = require('../dist/assets/cover-sources.json');
  assert.equal(coverSources['the-hitchhikers-guide-to-the-galaxy'], get('the-hitchhikers-guide-to-the-galaxy').coverSource);
  assert.equal(coverSources['software-testing-with-generative-ai'], get('software-testing-with-generative-ai').coverSource);
  const { formatBookHistory } = require('../dist/model.js');
- assert.equal(formatBookHistory(get('software-testing-with-generative-ai')), 'Started Nov 2025');
+ assert.equal(formatBookHistory(get('the-hitchhikers-guide-to-the-galaxy')), 'Added Nov 2025 · Finished Nov 25, 2025');
+ assert.equal(formatBookHistory(get('software-testing-with-generative-ai')), 'Added Dec 20, 2024 · Started Nov 26, 2025');
  assert.equal(formatBookHistory(get('engineering-management')), 'Added Oct 25, 2025 · Started Feb 2026');
  assert.equal(formatBookHistory(get('source-code')), 'Added Apr 2026 · Finished Apr 2026');
+ const restoredHistory = mergeLibrary([
+  { ...get('the-hitchhikers-guide-to-the-galaxy'), addedAt:undefined, notes:'Keep my note' },
+  { ...get('software-testing-with-generative-ai'), addedAt:undefined }
+ ]);
+ assert.equal(restoredHistory.find(book => book.id === 'the-hitchhikers-guide-to-the-galaxy').addedAt, '2025-11');
+ assert.equal(restoredHistory.find(book => book.id === 'software-testing-with-generative-ai').addedAt, '2024-12-20');
+ assert.equal(restoredHistory.find(book => book.id === 'the-hitchhikers-guide-to-the-galaxy').notes, 'Keep my note');
  assert.throws(() => parseLibrary(JSON.stringify([{ ...get('software-testing-with-generative-ai'), startedAt:'2025-13' }])), /date/i);
 });
 
@@ -257,6 +269,21 @@ test('physical acquisitions have exact added dates and published edition metadat
  }
 });
 
+test('Testing Web APIs is listed with the supplied added date and real cover provenance', () => {
+ const book = seedBooks.find(item => item.id === 'testing-web-apis');
+ assert.ok(book);
+ assert.equal(book.title, 'Testing Web APIs');
+ assert.equal(book.authors, 'Mark Winteringham');
+ assert.equal(book.addedAt, '2022-10-25');
+ assert.equal(book.pages, 325);
+ assert.equal(book.status, 'unread');
+ assert.equal(book.format, 'unspecified');
+ assert.equal(require('../dist/assets/cover-sources.json')[book.id], book.coverSource);
+ const coverPath = require('node:path').join(__dirname, '../dist', book.cover);
+ assert.ok(require('node:fs').existsSync(coverPath));
+ assert.ok(require('node:fs').statSync(coverPath).size > 1000);
+});
+
 test('completion date corrections migrate stale browser data while preserving user edits', () => {
  assert.throws(() => parseLibrary(JSON.stringify([{ ...seedBooks.find(book => book.id === 'elon-musk'), finishedAtRevision:'1' }])), /Invalid library record/);
  const old = seedBooks.map(book => ({ ...book, notes:'Keep this note' }));
@@ -267,14 +294,19 @@ test('completion date corrections migrate stale browser data while preserving us
  const oldSourceCode = old.find(book => book.id === 'source-code');
  oldSourceCode.finishedAt = '2026-09-26';
  delete oldSourceCode.finishedAtRevision;
+ const oldHitchhiker = old.find(book => book.id === 'the-hitchhikers-guide-to-the-galaxy');
+ oldHitchhiker.finishedAt = '2025-11-01';
+ delete oldHitchhiker.finishedAtRevision;
  const migrated = mergeLibrary(old);
  assert.equal(migrated.find(book => book.id === 'elon-musk').finishedAt, '2025-10');
  assert.equal(migrated.find(book => book.id === 'source-code').finishedAt, '2026-04');
+ assert.equal(migrated.find(book => book.id === 'the-hitchhikers-guide-to-the-galaxy').finishedAt, '2025-11-25');
  assert.ok(migrated.every(book => book.notes === 'Keep this note'));
  const browserMerged = mergeBrowserEdits(mergeLibrary([]), old);
  assert.equal(browserMerged.find(book => book.id === 'elon-musk').finishedAt, '2025-10');
  assert.equal(browserMerged.find(book => book.id === 'elon-musk').status, 'paused');
  assert.equal(browserMerged.find(book => book.id === 'source-code').finishedAt, '2026-04');
+ assert.equal(browserMerged.find(book => book.id === 'the-hitchhikers-guide-to-the-galaxy').finishedAt, '2025-11-25');
 });
 
 
@@ -296,7 +328,7 @@ test('sample-only titles are excluded and every reviewed book has its chosen sta
   'million-dollar-weekend':'finished', 'dune-messiah':'finished', 'what-the-heck-is-eos':'finished',
   'radical-candor-fully-revised-updated-edition':'unread', 'tiny-experiments':'paused'
  };
- assert.equal(seedBooks.length,184);
+ assert.equal(seedBooks.length,185);
  for (const [id,status] of Object.entries(review)) assert.equal(seedBooks.find(b=>b.id===id)?.status,status,id);
  for (const id of ['it-s-not-luck','dreamland','invent-and-wander']) {
   assert.equal(seedBooks.find(b=>b.id===id),undefined);

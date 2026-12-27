@@ -1,5 +1,11 @@
 # Artwork provenance
 
+## October 2022 acquisition
+
+- *Testing Web APIs* by Mark Winteringham uses the real front cover for the 2022 Manning edition (ISBN 9781617299537; 325 reference pages). The user-provided added date is October 25, 2022. Format is unspecified; the reference edition's page count is only used for estimated spine sizing.
+
+The cover image was downloaded from Open Library and its exact URL is recorded in `cover-sources.json` and the book record. The local image is a published front cover, not generated artwork.
+
 ## July and November 2025–2026 physical books
 
 - *Taking Testing Seriously: The Rapid Software Testing Approach* uses the real Wiley hardcover reference cover (ISBN 9781394253197; reference pagination 576 pages). Wiley credits James Bach and Michael Bolton.
@@ -10,8 +16,8 @@ The exact cover image URLs are recorded in `cover-sources.json` and each book re
 
 ## 2025–2026 reading history
 
-- *The Hitchhiker's Guide to the Galaxy* uses the real cover from Open Library's 1979 Harmony Books book-club hardcover reference edition (207 pages). The user's edition and page count may differ.
-- *Software Testing with Generative AI* uses Manning's real published cover (ISBN 9781633437364, 304 pages). The cover and page count are publisher reference details, not a claim about the user's copy.
+- *The Hitchhiker's Guide to the Galaxy* uses the real cover from Open Library's 1979 Harmony Books book-club hardcover reference edition (207 pages). It was added and completed in November 2025; the exact day is unknown. The user's edition and page count may differ.
+- *Software Testing with Generative AI* uses Manning's real published cover (ISBN 9781633437364, 304 pages). It was added December 20, 2024 and reading began November 2025. The cover and page count are publisher reference details, not a claim about the user's copy.
 
 The exact local cover image URLs are recorded in `cover-sources.json` and each book record. Page counts are used only for estimated spine sizing. User-provided completion and reading-start dates are stored at month precision when the exact day was not provided.
 

@@ -2574,6 +2574,13 @@
   }
 ]);
   seedBooks.push(
+  {
+    id: 'testing-web-apis', title: 'Testing Web APIs', authors: 'Mark Winteringham',
+    addedAt: '2022-10-25', status: 'unread', format: 'unspecified', notes: '', pages: 325,
+    cover: 'assets/testing-web-apis-cover.jpg',
+    coverSource: 'https://covers.openlibrary.org/b/id/13213997-L.jpg',
+    source: 'https://openlibrary.org/books/OL36558530M/Testing_Web_APIs'
+  },
     {
       id: 'taking-testing-seriously', title: 'Taking Testing Seriously', subtitle: 'The Rapid Software Testing Approach',
       authors: 'James Bach & Michael Bolton', addedAt: '2025-11-15', status: 'unread', format: 'physical',
@@ -2597,14 +2604,14 @@
     },
     {
       id: 'the-hitchhikers-guide-to-the-galaxy', title: "The Hitchhiker's Guide to the Galaxy", authors: 'Douglas Adams',
-      status: 'finished', format: 'unspecified', notes: '', finishedAt: '2025-11', pages: 207,
+      addedAt: '2025-11', status: 'finished', format: 'unspecified', notes: '', finishedAt: '2025-11', pages: 207,
       cover: 'assets/the-hitchhikers-guide-to-the-galaxy-cover.jpg',
       coverSource: 'https://covers.openlibrary.org/b/id/12986869-L.jpg',
       source: 'https://openlibrary.org/books/OL17837787M/The_Hitchhikers_Guide_to_the_Galaxy'
     },
     {
       id: 'software-testing-with-generative-ai', title: 'Software Testing with Generative AI', authors: 'Mark Winteringham',
-      status: 'paused', format: 'unspecified', notes: '', startedAt: '2025-11', pages: 304,
+      addedAt: '2024-12-20', status: 'paused', format: 'unspecified', notes: '', startedAt: '2025-11-26', pages: 304,
       cover: 'assets/software-testing-with-generative-ai-cover.jpg',
       coverSource: 'https://images.manning.com/360/480/resize/book/e/aa8b95d-9f08-4bc3-b5d4-3b99d7397d4a/Winteringham-HI.png',
       source: 'https://www.manning.com/books/software-testing-with-generative-ai'
@@ -2633,7 +2640,11 @@
     }
   );
   seedBooks.find(book => book.id === 'engineering-management').startedAt = '2026-02';
-  const completionDateCorrections = { 'elon-musk': '2025-10', 'source-code': '2026-04' };
+  const completionDateCorrections = {
+    'elon-musk': '2025-10',
+    'source-code': '2026-04',
+    'the-hitchhikers-guide-to-the-galaxy': '2025-11-25'
+  };
   for (const [id, finishedAt] of Object.entries(completionDateCorrections)) {
     const book = seedBooks.find(item => item.id === id);
     book.finishedAt = finishedAt;
