@@ -12,8 +12,8 @@ test('physical and audiobook ownership survives editing, saving and browser merg
  assert.equal(book.notes, 'Keep my note');
  assert.equal(book.status, 'reading');
 });
-test('all 178 distinct books are retained and Vibe Coding is deduplicated', () => {
- assert.equal(seedBooks.length, 178);
+test('all 179 distinct books are retained and Vibe Coding is deduplicated', () => {
+ assert.equal(seedBooks.length, 179);
  assert.equal(seedBooks.filter(b => b.id === 'vibe-coding').length, 1);
  assert.equal(seedBooks.find(b => b.id === 'protocols').status, 'reading');
 });
@@ -38,8 +38,8 @@ test('all retained Kindle review entries display with real local covers', () => 
  const fs = require('node:fs');
  const path = require('node:path');
  const sources = require('../dist/assets/cover-sources.json');
- assert.equal(seedBooks.length, 178);
- assert.equal(shelfBooks(seedBooks).length, 178);
+ assert.equal(seedBooks.length, 179);
+ assert.equal(shelfBooks(seedBooks).length, 179);
  for (const book of seedBooks.filter(book => book.id.startsWith('kindle-'))) {
   assert.equal(book.format, 'kindle');
   assert.ok(book.coverSource?.startsWith('https://'), book.id);
@@ -72,7 +72,7 @@ test('new history appears for existing browser libraries without losing edits', 
  const old = [{ ...seedBooks[0], notes: 'Keep this note', status: 'finished', format: 'both' }, seedBooks[1]];
  delete old[0].addedAt; delete old[0].listeningEvents;
  const merged = mergeLibrary(old);
- assert.equal(merged.length, 178);
+ assert.equal(merged.length, 179);
  assert.equal(merged[0].notes, 'Keep this note');
  assert.equal(merged[0].status, 'finished');
  assert.equal(merged[0].format, 'both');
@@ -200,6 +200,14 @@ test('month precision never displays an invented day', () => {
 
 
 test('sample-only titles are excluded and every reviewed book has its chosen status', () => {
+ const sourceCode = seedBooks.find(b => b.id === 'source-code');
+ assert.equal(sourceCode.title, 'Source Code');
+ assert.equal(sourceCode.subtitle, 'My Beginnings');
+ assert.equal(sourceCode.authors, 'Bill Gates');
+ assert.equal(sourceCode.addedAt, '2026-04');
+ assert.equal(sourceCode.status, 'finished');
+ assert.equal(sourceCode.format, 'audible');
+ assert.equal(sourceCode.finishedAt, undefined);
  const review = {
   'the-profiteers':'paused', 'caffeine':'finished', 'the-tales-of-beedle-the-bard':'finished',
   'the-age-of-surveillance-capitalism':'paused', 'an-elegant-puzzle-systems-of-engineering-management':'paused',
@@ -209,7 +217,7 @@ test('sample-only titles are excluded and every reviewed book has its chosen sta
   'million-dollar-weekend':'finished', 'dune-messiah':'finished', 'what-the-heck-is-eos':'finished',
   'radical-candor-fully-revised-updated-edition':'unread', 'tiny-experiments':'paused'
  };
- assert.equal(seedBooks.length,178);
+ assert.equal(seedBooks.length,179);
  for (const [id,status] of Object.entries(review)) assert.equal(seedBooks.find(b=>b.id===id)?.status,status,id);
  for (const id of ['it-s-not-luck','dreamland','invent-and-wander']) {
   assert.equal(seedBooks.find(b=>b.id===id),undefined);

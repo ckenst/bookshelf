@@ -2575,6 +2575,13 @@
 ]);
   seedBooks.push(
     {
+      id: 'source-code', title: 'Source Code', subtitle: 'My Beginnings', authors: 'Bill Gates',
+      addedAt: '2026-04', status: 'finished', format: 'audible', notes: '', pages: 336,
+      cover: 'assets/source-code-cover.jpg',
+      coverSource: 'https://images3.penguinrandomhouse.com/cover/9780593801581',
+      source: 'https://www.penguinrandomhouse.com/books/742811/source-code-by-bill-gates/9780593801581/'
+    },
+    {
       id: 'fight-club', title: 'Fight Club', authors: 'Chuck Palahniuk',
       addedAt: '2026-12-17', status: 'unread', format: 'both', notes: '', pages: 224,
       cover: 'assets/fight-club-cover.jpg',

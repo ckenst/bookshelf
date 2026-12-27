@@ -1,5 +1,11 @@
 # Artwork provenance
 
+## April 2026 audiobook
+
+Source Code: My Beginnings was added in April 2026 and read in audiobook format in that month. The exact completion date is unknown, so no day is displayed or inferred.
+
+The real published front cover is [Penguin Random House's hardcover reference edition](https://www.penguinrandomhouse.com/books/742811/source-code-by-bill-gates/9780593801581/), ISBN 9780593801581, with 336 reference pages. The 336-page count and cover describe a print reference edition, not the user's audiobook edition or an exact listening length.
+
 ## Capitalism in America cover correction
 
 On December 18, 2026, the saved Audible promotional banner was replaced with the real front cover from [Penguin Random House's paperback reference edition](https://www.penguinrandomhouse.com/books/549448/capitalism-in-america-by-alan-greenspan-and-adrian-wooldridge/), ISBN 9780735222465. The exact image URL is recorded in `cover-sources.json` and the book record. This print reference cover may differ from the user's audiobook edition.

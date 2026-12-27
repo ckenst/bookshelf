@@ -100,7 +100,10 @@ function createServer({ libraryPath = publishedEditsPath } = {}) {
       sendJson(res, 405, { error: { code: 'METHOD_NOT_ALLOWED', message: 'Method not allowed.' } });
       return;
     }
-    const file = allowed[pathname];
+    const coverPath = /^\/assets\/[a-z0-9-]+-cover\.jpg$/.test(pathname)
+      ? path.join('assets', path.basename(pathname))
+      : null;
+    const file = allowed[pathname] || (coverPath && fs.existsSync(path.join(root, coverPath)) ? [coverPath, 'image/jpeg'] : null);
     if (!file || !['GET', 'HEAD'].includes(req.method)) { res.writeHead(404); res.end('Not found'); return; }
     res.writeHead(200, { ...securityHeaders, 'Content-Type': file[1] });
     if (req.method === 'HEAD') res.end(); else fs.createReadStream(path.join(root, file[0])).pipe(res);

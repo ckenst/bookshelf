@@ -5,7 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { seedBooks, shelfBooks, shelfDimensions, isLocalLibrary, mergeLibrary, updateBook } = require('../dist/model.js');
 test('every displayed book has a real cover file and a source', () => {
-  assert.equal(shelfBooks(seedBooks).length, 178);
+  assert.equal(shelfBooks(seedBooks).length, 179);
   for (const b of shelfBooks(seedBooks)) {
     assert.ok(b.coverSource.startsWith('https://'));
     assert.ok(fs.existsSync(path.join(__dirname, '../dist', b.cover)));
@@ -38,6 +38,30 @@ test('only local addresses enable private journal and edits', () => {
   assert.equal(isLocalLibrary({protocol:'https:',hostname:'ckenst.org'}),false);
   assert.equal(isLocalLibrary({protocol:'https:',hostname:'bookshelf.kenst.com'}),false);
   assert.equal(isLocalLibrary({protocol:'https:',hostname:'ckenst.github.io'}),false);
+});
+
+test('local server serves covers added after its startup catalog was loaded', async () => {
+  const index = seedBooks.findIndex(book => book.id === 'source-code');
+  const [book] = seedBooks.splice(index, 1);
+  const serverPath = require.resolve('../server.cjs');
+  const cachedServer = require.cache[serverPath];
+  delete require.cache[serverPath];
+  let server;
+  try {
+    server = require('../server.cjs').createServer();
+  } finally {
+    seedBooks.splice(index, 0, book);
+    if (cachedServer) require.cache[serverPath] = cachedServer;
+  }
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const response = await fetch(`http://127.0.0.1:${server.address().port}/${book.cover}`);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), 'image/jpeg');
+    assert.ok((await response.arrayBuffer()).byteLength > 1000);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
 });
 
 test('decade shelves use compact edge gutters so books fill the viewport', () => {
