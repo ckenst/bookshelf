@@ -1,6 +1,6 @@
 # My bookshelf
 
-A personal, visual bookshelf of physical, Kindle, and Audible book history. Narrow spines are grouped by added year across two stacked decade shelves, with the 2020s above the 2010s; selecting a book reveals its real published cover and added date. The local preview also has reading statuses, known completion and start dates, and editing controls. User-provided dates retain month precision when the exact day is unknown.
+A personal, visual bookshelf of physical, Kindle, and Audible book history. Narrow spines are grouped by added year across two stacked decade shelves, with the 2020s above the 2010s; selecting a book reveals its real published cover and added date. The local preview also has reading statuses, known completion and start dates, and editing controls. Completion dates retain the known year or month when the exact day is unknown.
 
 ## Inspiration
 

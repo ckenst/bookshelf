@@ -143,7 +143,8 @@
   },
   {
     "id": "kindle-b015vachok",
-    "notes": "This was the first management book I really read. "
+    "notes": "This was the first management book I really read. ",
+    "finishedAt": "2022-09-24"
   },
   {
     "id": "kindle-b01n34idu6",
@@ -189,5 +190,37 @@
   {
     "id": "kindle-b0c1fnv4dq",
     "finishedAt": "2026-01-06"
+  },
+  {
+    "id": "kindle-b006bc5ouc",
+    "finishedAt": "2019-06-26"
+  },
+  {
+    "id": "kindle-b006id0ch4",
+    "finishedAt": "2019-06-26"
+  },
+  {
+    "id": "kindle-b00l3kq1li",
+    "finishedAt": "2019-06-26"
+  },
+  {
+    "id": "kindle-b00xc89wmo",
+    "finishedAt": "2019-06-26"
+  },
+  {
+    "id": "kindle-b00z8vtmyg",
+    "finishedAt": "2019-06-26"
+  },
+  {
+    "id": "kindle-b01gi6s7ek",
+    "finishedAt": "2019-06-26"
+  },
+  {
+    "id": "kindle-b07b9f83wm",
+    "finishedAt": "2019-06-26"
+  },
+  {
+    "id": "kindle-b004j4xg0o",
+    "finishedAt": "2014"
   }
 ]

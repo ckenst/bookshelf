@@ -7,7 +7,7 @@ const model = require('../dist/model.js');
 const totalBooks = model.seedBooks.length;
 
 // Run the actual app with a small DOM adapter and no browser dependencies.
-async function loadApp(local = false) {
+async function loadApp(local = false, serverBooks = model.mergeLibrary([])) {
   class Element {
     constructor(tag = 'div') {
       this.tagName = tag; this.children = []; this.dataset = {}; this.style = {};
@@ -56,7 +56,7 @@ async function loadApp(local = false) {
     BookshelfModel: model, document,
     location: { protocol: 'https:', hostname: local ? 'localhost' : 'bookshelf.example' },
     localStorage: { getItem: key => savedValues.get(key) ?? null, setItem: (key, value) => savedValues.set(key, value) },
-    fetch: async () => ({ ok: true, text: async () => '[]', json: async () => ({ books: model.mergeLibrary([]) }) }),
+    fetch: async () => ({ ok: true, text: async () => '[]', json: async () => ({ books: serverBooks }) }),
     requestAnimationFrame: callback => callback(), matchMedia: () => ({ matches: true }),
     window: { addEventListener: (name, callback) => (windowListeners[name] ??= []).push(callback) },
     setTimeout: callback => { callback(); return 0; }, clearTimeout: () => {}
@@ -133,4 +133,19 @@ test('saving other details does not erase a month-precision completion date', as
   await app.get('book-form').listeners.submit[0]({ preventDefault() {} });
   const saved = JSON.parse(app.savedValues.get('personal-bookshelf-v1'));
   assert.equal(saved.find(book => book.id === 'source-code').finishedAt, '2026-04');
+});
+
+
+test('saving other details preserves a year-only completion date', async () => {
+  const books = model.updateBook(model.mergeLibrary([]), 'kindle-b004j4xg0o', { finishedAt:'2014' });
+  const app = await loadApp(true, books);
+  app.search('Poke the Box');
+  app.spines()[0].dispatch('click');
+  assert.match(app.get('detail-history').textContent, /Finished 2014$/);
+  assert.equal(app.get('edit-finished-at').value, '');
+  app.get('edit-notes').value = 'Keep the known completion year';
+  await app.get('book-form').listeners.submit[0]({ preventDefault() {} });
+  const saved = JSON.parse(app.savedValues.get('personal-bookshelf-v1'));
+  assert.equal(saved.find(book => book.id === 'kindle-b004j4xg0o').finishedAt, '2014');
+  assert.equal(saved.find(book => book.id === 'kindle-b004j4xg0o').notes, 'Keep the known completion year');
 });
