@@ -25,7 +25,8 @@
   {
     "id": "wool",
     "format": "both",
-    "notes": "I really enjoyed this book. After watching the first two seasons of Silo I was hooked on the concept. So I read all 3 books, back to back to back. "
+    "notes": "I really enjoyed this book. After watching the first two seasons of Silo I was hooked on the concept. So I read all 3 books, back to back to back. ",
+    "finishedAt": "2025-02-18"
   },
   {
     "id": "shift",
@@ -41,7 +42,7 @@
   },
   {
     "id": "digital-minimalism",
-    "finishedAt": "2025-05-28"
+    "finishedAt": "2025-03-29"
   },
   {
     "id": "what-the-heck-is-eos",
@@ -57,16 +58,16 @@
   },
   {
     "id": "million-dollar-weekend",
-    "finishedAt": "2025-12-18"
+    "finishedAt": "2026-04-13"
   },
   {
     "id": "friends-lovers-and-the-big-terrible-thing",
     "notes": "The Big Terrible thing had been with him for a long time. ",
-    "finishedAt": "2023-12-12"
+    "finishedAt": "2023-11-19"
   },
   {
     "id": "capitalism-in-america",
-    "finishedAt": "2023-09-23"
+    "finishedAt": "2023-09-24"
   },
   {
     "id": "deep-work",
@@ -78,15 +79,15 @@
   },
   {
     "id": "greenlights",
-    "finishedAt": "2023-06-21"
+    "finishedAt": "2023-06-16"
   },
   {
     "id": "love-pamela",
-    "finishedAt": "2023-03-01"
+    "finishedAt": "2023-03-15"
   },
   {
     "id": "alexander-hamilton",
-    "finishedAt": "2023-04-19"
+    "finishedAt": "2023-04-12"
   },
   {
     "id": "food-rules",
@@ -94,7 +95,7 @@
   },
   {
     "id": "it-s-about-damn-time",
-    "finishedAt": "2022-09-19"
+    "finishedAt": "2021-10-20"
   },
   {
     "id": "caffeine",
@@ -107,7 +108,7 @@
   {
     "id": "the-phoenix-project",
     "notes": "Such a great story about the transformation of a dysfunctional IT environment into a functional one. It's like someone wrote a biography but then changed all the names to protect the innocent. ",
-    "finishedAt": "2021-09-16"
+    "finishedAt": "2020-09-19"
   },
   {
     "id": "kindle-b0gwrwg64j",
@@ -121,11 +122,13 @@
   },
   {
     "id": "kindle-b00b7npry8",
-    "notes": "I loved the book and couldn't put it down. It's like no Sci-Fi I had read before. "
+    "notes": "I loved the book and couldn't put it down. It's like no Sci-Fi I had read before. ",
+    "finishedAt": "2023-05-22"
   },
   {
     "id": "kindle-b007hby1go",
-    "notes": "A fascinating look at the history of the United States through the lens of the brewing industry in general and Anheuser-Busch in particular. "
+    "notes": "A fascinating look at the history of the United States through the lens of the brewing industry in general and Anheuser-Busch in particular. ",
+    "finishedAt": "2020-10-24"
   },
   {
     "id": "kindle-b00ihzs39a",
@@ -158,5 +161,33 @@
   {
     "id": "beyond-vibe-coding",
     "status": "want-to-read"
+  },
+  {
+    "id": "kindle-b07ffcmscx",
+    "finishedAt": "2020-12-06"
+  },
+  {
+    "id": "kindle-b008ekop1i",
+    "finishedAt": "2020-12-14"
+  },
+  {
+    "id": "kindle-b084byk62k",
+    "finishedAt": "2021-08-30"
+  },
+  {
+    "id": "kindle-b096lpzxch",
+    "finishedAt": "2021-11-29"
+  },
+  {
+    "id": "kindle-b00a9juj12",
+    "finishedAt": "2021-12-09"
+  },
+  {
+    "id": "kindle-b08dp84v2x",
+    "finishedAt": "2022-01-21"
+  },
+  {
+    "id": "kindle-b0c1fnv4dq",
+    "finishedAt": "2026-01-06"
   }
 ]
