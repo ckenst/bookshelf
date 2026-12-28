@@ -392,3 +392,23 @@ test('first browser sync keeps completion date overrides and leaves tracked date
  assert.equal(get('shift').finishedAt, '2025-06-19');
  assert.equal(get('shift').status, 'finished');
 });
+
+
+test('year-only completion dates preserve known precision through saving and history', () => {
+ const {formatBookDate,formatBookHistory}=require('../dist/model.js');
+ assert.equal(formatBookDate('2014'), '2014');
+ const books = updateBook(mergeLibrary([]), 'kindle-b004j4xg0o', { finishedAt:'2014' });
+ const parsed = parseLibrary(JSON.stringify(books));
+ const edits = parseLibraryEdits(JSON.stringify(extractLibraryEdits(parsed)));
+ const restored = applyLibraryEdits(mergeLibrary([]), edits);
+ const book = restored.find(book => book.id === 'kindle-b004j4xg0o');
+ assert.equal(book.finishedAt, '2014');
+ assert.match(formatBookHistory(book), /Finished 2014$/);
+ const merged = mergeBrowserEdits(restored, mergeLibrary(parsed));
+ assert.equal(merged.find(book => book.id === 'kindle-b004j4xg0o').finishedAt, '2014');
+ for (const finishedAt of ['0000', '014', '02014', 2014]) {
+  assert.throws(() => updateBook(restored, book.id, { finishedAt }), /completion date/i);
+  assert.throws(() => parseLibrary(JSON.stringify([{ ...book, finishedAt }])), /completion date/i);
+  assert.throws(() => parseLibraryEdits(JSON.stringify([{ id:book.id, finishedAt }])), /completion date/i);
+ }
+});
