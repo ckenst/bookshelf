@@ -5,14 +5,15 @@ const path = require('node:path');
 const { seedBooks, shelfBooks, mergeLibrary, applyLibraryEdits, parseLibraryEdits, updateBook, parseLibrary, mergeBrowserEdits } = require('../dist/model.js');
 const trackedEdits = () => parseLibraryEdits(fs.readFileSync(path.join(__dirname, '../dist/library-edits.json'), 'utf8'));
 
-test('Build is added on the issue purchase date with published cover provenance and unknown format', () => {
+test('Build is added on the issue purchase date with published cover provenance and Kindle plus Audible ownership', () => {
   const book = seedBooks.find(book => book.id === 'build');
   assert.ok(book, 'Build should be in the catalog');
   assert.equal(book.title, 'Build');
   assert.equal(book.subtitle, 'An Unorthodox Guide to Making Things Worth Making');
   assert.equal(book.authors, 'Tony Fadell');
   assert.equal(book.addedAt, '2026-12-28');
-  assert.equal(book.format, 'unspecified');
+  assert.equal(book.format, 'both');
+  assert.equal(book.audibleAddedAt, undefined);
   assert.equal(book.status, 'unread');
   assert.equal(book.startedAt, undefined);
   assert.equal(book.finishedAt, undefined);
