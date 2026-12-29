@@ -90,3 +90,9 @@ The 124 new Kindle titles use real front-cover images downloaded from Amazon by 
 ## November 11, 2026 purchases
 
 The Pleasure of Finding Things Out was purchased in both Kindle and Audible formats. Its real Kindle front cover was downloaded from Amazon using ASIN B005QBLHB4; the exact URL is recorded in `cover-sources.json`. The official Basic Books page supplies the 288-page reference estimate, and the Audible listing uses ASIN B00BSU83HI. Signals & Levers already existed in the catalog; its tracked format edit records the additional Audible ownership without creating a duplicate title.
+
+## Build — December 28, 2026 purchase
+
+Build: An Unorthodox Guide to Making Things Worth Making by Tony Fadell uses the real published front cover from [Penguin's paperback reference edition](https://www.penguin.co.uk/books/442426/build-by-fadell-tony/9780552177757), ISBN 9780552177757, with 416 reference pages. The cover is saved locally as `build-cover.jpg`; its exact download URL is recorded in `cover-sources.json` and the book record. The narrow spine crops this cover and is not a physical spine scan. The page count supplies a visual size estimate, and the reference edition may differ from the user's copy.
+
+[Issue #11](https://github.com/ckenst/bookshelf/issues/11) reports the purchase on December 28, 2026. The purchase format is unspecified; no reading start or completion date is inferred. [Issue #12](https://github.com/ckenst/bookshelf/issues/12) separately confirms The Nvidia Way was completed on December 29, 2026. Its original purchase date and existing note are retained.

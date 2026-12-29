@@ -2639,6 +2639,13 @@
       audibleSource: 'https://www.audible.com/pd/Beyond-Vibe-Coding-Audiobook/B0G1PF1VND'
     }
   );
+  seedBooks.push({
+    id: 'build', title: 'Build', subtitle: 'An Unorthodox Guide to Making Things Worth Making', authors: 'Tony Fadell',
+    addedAt: '2026-12-28', status: 'unread', format: 'unspecified', notes: '', pages: 416,
+    cover: 'assets/build-cover.jpg',
+    coverSource: 'https://cdn.penguin.co.uk/dam-assets/books/9780552177757/9780552177757-jacket-large.jpg',
+    source: 'https://www.penguin.co.uk/books/442426/build-by-fadell-tony/9780552177757'
+  });
   seedBooks.find(book => book.id === 'engineering-management').startedAt = '2026-02';
   const completionDateCorrections = {
     'elon-musk': '2025-10',
