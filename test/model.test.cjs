@@ -15,8 +15,8 @@ test('physical and audiobook ownership survives editing, saving and browser merg
  const restoredPhysical = applyLibraryEdits(mergeLibrary([]), parseLibraryEdits(JSON.stringify(extractLibraryEdits(physical))));
  assert.equal(restoredPhysical.find(book => book.id === 'protocols').format, 'physical');
 });
-test('all 185 distinct books are retained and Vibe Coding is deduplicated', () => {
- assert.equal(seedBooks.length, 185);
+test('all 186 distinct books are retained and Vibe Coding is deduplicated', () => {
+ assert.equal(seedBooks.length, 186);
  assert.equal(seedBooks.filter(b => b.id === 'vibe-coding').length, 1);
  assert.equal(seedBooks.find(b => b.id === 'protocols').status, 'reading');
 });
@@ -41,8 +41,8 @@ test('all retained Kindle review entries display with real local covers', () => 
  const fs = require('node:fs');
  const path = require('node:path');
  const sources = require('../dist/assets/cover-sources.json');
- assert.equal(seedBooks.length, 185);
- assert.equal(shelfBooks(seedBooks).length, 185);
+ assert.equal(seedBooks.length, 186);
+ assert.equal(shelfBooks(seedBooks).length, 186);
  for (const book of seedBooks.filter(book => book.id.startsWith('kindle-'))) {
   assert.equal(book.format, 'kindle');
   assert.ok(book.coverSource?.startsWith('https://'), book.id);
@@ -75,7 +75,7 @@ test('new history appears for existing browser libraries without losing edits', 
  const old = [{ ...seedBooks[0], notes: 'Keep this note', status: 'finished', format: 'both' }, seedBooks[1]];
  delete old[0].addedAt; delete old[0].listeningEvents;
  const merged = mergeLibrary(old);
- assert.equal(merged.length, 185);
+ assert.equal(merged.length, 186);
  assert.equal(merged[0].notes, 'Keep this note');
  assert.equal(merged[0].status, 'finished');
  assert.equal(merged[0].format, 'both');
@@ -98,7 +98,7 @@ test('search and status filters distinguish active, unread and finished', () => 
  assert.equal(filterBooks(seedBooks, 'YEGGE', 'reading').length, 1);
  assert.equal(filterBooks(seedBooks, '', 'reading').length, 3);
  assert.equal(filterBooks(seedBooks, '', 'unfinished').length, 7);
- assert.equal(filterBooks(seedBooks, '', 'unread').length, 106);
+ assert.equal(filterBooks(seedBooks, '', 'unread').length, 107);
  assert.equal(filterBooks(seedBooks, '', 'finished')[0].id, 'the-goal');
 });
 test('edits preserve identity and history while rejecting invalid fields', () => {
@@ -328,7 +328,7 @@ test('sample-only titles are excluded and every reviewed book has its chosen sta
   'million-dollar-weekend':'finished', 'dune-messiah':'finished', 'what-the-heck-is-eos':'finished',
   'radical-candor-fully-revised-updated-edition':'unread', 'tiny-experiments':'paused'
  };
- assert.equal(seedBooks.length,185);
+ assert.equal(seedBooks.length,186);
  for (const [id,status] of Object.entries(review)) assert.equal(seedBooks.find(b=>b.id===id)?.status,status,id);
  for (const id of ['it-s-not-luck','dreamland','invent-and-wander']) {
   assert.equal(seedBooks.find(b=>b.id===id),undefined);
